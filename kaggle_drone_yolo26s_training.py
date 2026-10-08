@@ -78,7 +78,7 @@ print(f"  Ultralytics : {ultralytics.__version__}")
 print(f"  PyTorch     : {torch.__version__}")
 print(f"  CUDA        : {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NOT AVAILABLE'}")
 if torch.cuda.is_available():
-    vram_gb = torch.cuda.get_device_properties(0).total_mem / (1024**3)
+    vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3)
     print(f"  VRAM        : {vram_gb:.1f} GB")
 print(f"  Python      : {sys.version.split()[0]}")
 print(f"{'─'*50}")

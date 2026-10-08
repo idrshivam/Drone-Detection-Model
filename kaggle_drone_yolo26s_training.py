@@ -106,14 +106,40 @@ RUNS_DIR = WORKING_DIR / 'drone_training'
 
 # Search for our dataset in Kaggle input
 DATASET_PATH = None
-if KAGGLE_INPUT.exists():
-    for candidate in KAGGLE_INPUT.iterdir():
-        if (candidate / 'images' / 'train').exists():
-            DATASET_PATH = candidate
+
+# 1. Check exact user Kaggle upload path and common variants
+kaggle_candidates = [
+    Path('/kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset'),
+    Path('/kaggle/input/drone-detection-curated-dataset'),
+    Path('/kaggle/input/drone-detection-curated'),
+]
+
+for cand in kaggle_candidates:
+    if cand.exists():
+        # Check directly at root
+        if (cand / 'images' / 'train').exists():
+            DATASET_PATH = cand
             break
-        # Also check if dataset.yaml exists at root
-        if (candidate / 'dataset.yaml').exists():
-            DATASET_PATH = candidate
+        # Check subfolders in case zip archive extracted into a nested directory
+        try:
+            for sub in cand.iterdir():
+                if sub.is_dir() and (sub / 'images' / 'train').exists():
+                    DATASET_PATH = sub
+                    break
+        except Exception:
+            pass
+    if DATASET_PATH:
+        break
+
+# 2. General Kaggle input search (scans /kaggle/input for any attached dataset matching our structure)
+if DATASET_PATH is None and KAGGLE_INPUT.exists():
+    for root, dirs, _ in os.walk(KAGGLE_INPUT):
+        r_path = Path(root)
+        if (r_path / 'images' / 'train').exists():
+            DATASET_PATH = r_path
+            break
+        if (r_path / 'dataset.yaml').exists():
+            DATASET_PATH = r_path
             break
 
 if DATASET_PATH is None:
@@ -133,7 +159,8 @@ if DATASET_PATH is None:
 if DATASET_PATH is None:
     raise FileNotFoundError(
         "Dataset not found! Ensure the Kaggle Dataset is attached to this notebook.\n"
-        "Go to: Add Data → Your Datasets → select 'drone-detection-curated'"
+        "Expected path: /kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset\n"
+        "Go to: Add Data → Your Datasets → select 'drone-detection-curated-dataset'"
     )
 
 print(f"📂 Dataset found: {DATASET_PATH}")

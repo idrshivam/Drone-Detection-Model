@@ -5,7 +5,7 @@
 #
 # Model:        YOLO26s (pretrained, native end-to-end — no NMS)
 # Dataset:      103,992 images (71,552 train / 16,322 val / 16,118 test)
-# Classes:      drone (0), helicopter (1), airplane (2)
+# Classes:      UAV (0)  [drone + helicopter + airplane merged for class balance]
 # Resolution:   Fixed 640×640
 # Augmentation: Geometric + mild HSV only (dataset is already curated)
 #
@@ -254,8 +254,8 @@ def create_dataset_yaml():
         'train': 'images/train',
         'val': 'images/val',
         'test': 'images/test',
-        'nc': 3,
-        'names': ['drone', 'helicopter', 'airplane'],
+        'nc': 1,
+        'names': ['UAV'],  # drone + helicopter + airplane merged → UAV
     }
 
     yaml_path = WORKING_DIR / 'dataset.yaml'
@@ -307,12 +307,12 @@ def validate_dataset():
                 cls_counter[cls_id] += 1
                 total_boxes += 1
 
-    class_names = {0: 'drone', 1: 'helicopter', 2: 'airplane'}
+    class_names = {0: 'UAV'}  # Single class — drone + helicopter + airplane merged
     for cls_id in sorted(cls_counter.keys()):
         name = class_names.get(cls_id, f'class_{cls_id}')
         count = cls_counter[cls_id]
         pct = count / total_boxes * 100 if total_boxes > 0 else 0
-        print(f"    {cls_id}: {name:12s} → {count:,} boxes ({pct:.1f}%)")
+        print(f"    {cls_id}: {name:12s} -> {count:,} boxes ({pct:.1f}%)")
     print(f"    Background negatives: {empty_labels:,} (in 10k sample)")
 
     if not all_good:
@@ -522,7 +522,7 @@ def evaluate_model(model_path):
     print(f"    mAP@50-95    : {map50_95:.4f}")
 
     # Per-class metrics (if available)
-    class_names = ['drone', 'helicopter', 'airplane']
+    class_names = ['UAV']
     if hasattr(results, 'box') and hasattr(results.box, 'maps'):
         maps_per_class = results.box.maps  # mAP50-95 per class
         ap50_per_class = results.box.ap50  # AP50 per class
@@ -717,7 +717,7 @@ def print_summary():
     print(f"""
   Model       : YOLO26s
   Dataset     : 71,552 train / 16,322 val / 16,118 test
-  Classes     : drone, helicopter, airplane
+  Classes     : UAV (single class — drone + helicopter + airplane merged)
   Resolution  : 640×640 (fixed)
   Augmentation: Geometric + mild HSV (respecting curated distribution)
 
@@ -729,9 +729,7 @@ def print_summary():
   1. Download best_yolo26s_drone.pt from the Output tab
   2. For 1080p/4K deployment feeds, use SAHI sliced inference
   3. For real-time edge deployment, use direct 640 inference
-  4. If helicopter/airplane accuracy is low, consider:
-     - Light oversampling (2×) of rare class images
-     - Re-training with class-weighted loss
+  4. All airborne targets unified as UAV to solve class imbalance
     """)
 
     # Print results if available

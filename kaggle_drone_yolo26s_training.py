@@ -170,11 +170,12 @@ MODEL_NAME = 'yolo26s.pt'    # YOLO26s — native end-to-end, no NMS overhead
 
 # ─── Training Hyperparameters ────────────────────────────────────────────────
 CONFIG = {
-    # Core training
-    'epochs': 100,
+    # Core training (50 epochs optimal for ~71.5k images with transfer learning;
+    # avoids background overfitting per Anti-UAV & WOSDETC benchmark literature)
+    'epochs': 50,
     'imgsz': 640,              # Fixed 640 — matches 72.8% of dataset natively
     'batch': -1,               # AutoBatch — finds optimal batch for your GPU
-    'patience': 50,            # Early stopping if no improvement for 50 epochs
+    'patience': 20,            # Early stopping patience
     'optimizer': 'SGD',        # Stable convergence for large datasets
     'lr0': 0.01,               # Initial learning rate
     'lrf': 0.01,               # Final LR = lr0 × lrf = 0.0001 (cosine decay)

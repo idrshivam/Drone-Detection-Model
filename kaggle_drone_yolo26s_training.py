@@ -352,6 +352,27 @@ def detect_training_state():
     last_pt = train_dir / 'weights' / 'last.pt'
     best_pt = train_dir / 'weights' / 'best.pt'
 
+    # Check if checkpoint exists in current workspace; if not, search attached Kaggle inputs
+    if not last_pt.exists() and KAGGLE_INPUT.exists():
+        found_ckpt_file = None
+        for root, _, files in os.walk(KAGGLE_INPUT):
+            if 'last.pt' in files:
+                found_ckpt_file = Path(root) / 'last.pt'
+                break
+
+        if found_ckpt_file:
+            print(f"  🔍 Found previous session checkpoint: {found_ckpt_file}")
+            # Identify source run folder to copy results.csv and weights
+            src_weights_dir = found_ckpt_file.parent
+            src_run_dir = src_weights_dir.parent if src_weights_dir.name == 'weights' else src_weights_dir
+            
+            print(f"  📋 Copying previous run files to writable directory: {train_dir}...")
+            train_dir.mkdir(parents=True, exist_ok=True)
+            import shutil
+            shutil.copytree(str(src_run_dir), str(train_dir), dirs_exist_ok=True)
+            print(f"  ✓ Checkpoint restored to {last_pt}")
+            best_pt = train_dir / 'weights' / 'best.pt'
+
     if not last_pt.exists():
         return 'FRESH_START', None, 0
 

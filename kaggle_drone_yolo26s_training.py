@@ -105,11 +105,17 @@ if not torch.cuda.is_available():
 
 # %%
 
-# ─── USER EXPLICIT PATH OVERRIDES (Optional) ─────────────────────────────────
-# Set these if you want 100% deterministic control without relying on search:
-# Example: MANUAL_CHECKPOINT_PATH = "/kaggle/input/reannotation-resultsv1/drone_training/yolo26s_drone/weights/last.pt"
-# Example: MANUAL_DATASET_PATH = "/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset"
+# ─── USER EXPLICIT PATH OVERRIDES ───────────────────────────────────────────
+# 1. CHECKPOINT PATH:
+#    - Keep as None for INITIAL TRAINING (Fresh Start from yolo26s.pt).
+#    - To RESUME, paste the path to your uploaded checkpoint:
+#      e.g. MANUAL_CHECKPOINT_PATH = "/kaggle/input/reannotation-resultsv1/drone_training/yolo26s_drone/weights/last.pt"
 MANUAL_CHECKPOINT_PATH = None
+
+# 2. DATASET PATH:
+#    - Keep as None to automatically detect your attached dataset in /kaggle/input.
+#    - Or paste your exact dataset folder path if you prefer explicit control:
+#      e.g. MANUAL_DATASET_PATH = "/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset"
 MANUAL_DATASET_PATH = None
 
 # ─── Paths ───────────────────────────────────────────────────────────────────
@@ -120,8 +126,10 @@ RUNS_DIR = WORKING_DIR / 'drone_training'
 # Check explicit dataset path first
 DATASET_PATH = Path(MANUAL_DATASET_PATH) if MANUAL_DATASET_PATH and Path(MANUAL_DATASET_PATH).exists() else None
 
-# 1. Check exact user Kaggle upload path and common variants
+# Check exact user Kaggle upload paths and common variants
 kaggle_candidates = [
+    Path('/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset'),
+    Path('/kaggle/input/updatedannotation-dataset'),
     Path('/kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset'),
     Path('/kaggle/input/drone-detection-curated-dataset'),
     Path('/kaggle/input/drone-detection-curated'),
@@ -233,7 +241,7 @@ CONFIG = {
     'save_period': 5,          # Save checkpoint every 5 epochs
     'val': True,               # Validate after each epoch
     'plots': True,             # Generate training curves and confusion matrix
-    'verbose': True,
+    'verbose': False,          # Suppresses TQDM carriage-return flood; custom callbacks handle clean live logging
 
     # ─── Output ──────────────────────────────────────────────────────────
     'project': str(RUNS_DIR),
@@ -366,46 +374,34 @@ def detect_training_state():
     last_pt = train_dir / 'weights' / 'last.pt'
     best_pt = train_dir / 'weights' / 'best.pt'
 
-    # 1. Top Priority: User specified an explicit checkpoint path
+    # 1. Top Priority: User explicitly specified a checkpoint path
     if MANUAL_CHECKPOINT_PATH:
         manual_ckpt = Path(MANUAL_CHECKPOINT_PATH)
         if not manual_ckpt.exists():
             raise FileNotFoundError(
-                f"Specified MANUAL_CHECKPOINT_PATH not found: {MANUAL_CHECKPOINT_PATH}\n"
-                f"Please verify the dataset or file path in Kaggle input."
+                f"\n❌ [ERROR] Specified MANUAL_CHECKPOINT_PATH does not exist:\n"
+                f"   '{MANUAL_CHECKPOINT_PATH}'\n\n"
+                f"👉 Please verify the exact dataset folder name in the Kaggle Input panel."
             )
-        print(f"\n{'═'*60}", flush=True)
+        print(f"\n{'═'*65}", flush=True)
         print(f"  🎯 EXPLICIT CHECKPOINT CONFIGURED: {manual_ckpt}", flush=True)
         src_weights_dir = manual_ckpt.parent
         src_run_dir = src_weights_dir.parent if src_weights_dir.name == 'weights' else src_weights_dir
-        print(f"  📋 Copying run history to writable workspace: {train_dir}...", flush=True)
+        print(f"  📋 Restoring previous run files into writable directory: {train_dir}...", flush=True)
         train_dir.mkdir(parents=True, exist_ok=True)
         import shutil
         shutil.copytree(str(src_run_dir), str(train_dir), dirs_exist_ok=True)
-        print(f"  ✓ Checkpoint successfully restored to {last_pt}", flush=True)
-        print(f"{'═'*60}\n", flush=True)
+        print(f"  ✓ Checkpoint restored to: {last_pt}", flush=True)
+        print(f"{'═'*65}\n", flush=True)
         best_pt = train_dir / 'weights' / 'best.pt'
 
-    # 2. Check if checkpoint exists in current workspace; if not, search attached Kaggle inputs
-    elif not last_pt.exists() and KAGGLE_INPUT.exists():
-        found_ckpt_file = None
-        for root, _, files in os.walk(KAGGLE_INPUT):
-            if 'last.pt' in files:
-                found_ckpt_file = Path(root) / 'last.pt'
-                break
+    # 2. In-session recovery: Check if last.pt exists in the current session's working directory
+    elif last_pt.exists():
+        print(f"\n  ℹ️ Found existing checkpoint in current working session: {last_pt}", flush=True)
 
-        if found_ckpt_file:
-            print(f"  🔍 Found previous session checkpoint: {found_ckpt_file}")
-            # Identify source run folder to copy results.csv and weights
-            src_weights_dir = found_ckpt_file.parent
-            src_run_dir = src_weights_dir.parent if src_weights_dir.name == 'weights' else src_weights_dir
-            
-            print(f"  📋 Copying previous run files to writable directory: {train_dir}...")
-            train_dir.mkdir(parents=True, exist_ok=True)
-            import shutil
-            shutil.copytree(str(src_run_dir), str(train_dir), dirs_exist_ok=True)
-            print(f"  ✓ Checkpoint restored to {last_pt}")
-            best_pt = train_dir / 'weights' / 'best.pt'
+    # 3. Default: MANUAL_CHECKPOINT_PATH is None -> STRICTLY INITIAL TRAINING (Fresh Start)
+    else:
+        return 'FRESH_START', None, 0
 
     if not last_pt.exists():
         return 'FRESH_START', None, 0
@@ -475,30 +471,90 @@ def run_training():
         best_pt = RUNS_DIR / 'yolo26s_drone' / 'weights' / 'best.pt'
         return str(best_pt)
 
+    # ─── Professional Live MLOps Logger Callbacks ────────────────────────────
+    epoch_timer = [time.time()]
+    train_timer = time.time()
+
+    def on_train_epoch_start(trainer):
+        epoch_timer[0] = time.time()
+        ep = trainer.epoch + 1
+        tot = trainer.epochs
+        lr_val = 0.0
+        if hasattr(trainer, 'optimizer') and trainer.optimizer and trainer.optimizer.param_groups:
+            lr_val = trainer.optimizer.param_groups[0].get('lr', 0.0)
+        now_str = datetime.now().strftime('%H:%M:%S')
+        start_msg = f"\n[{now_str}] 🚀 [EPOCH {ep}/{tot} STARTED] | Initial LR: {lr_val:.6f}"
+        print(start_msg, flush=True)
+        try:
+            with open(WORKING_DIR / 'training_live.log', 'a') as f:
+                f.write(start_msg + '\n')
+        except Exception:
+            pass
+
+    def on_train_batch_end(trainer):
+        step = getattr(trainer, 'step', 0)
+        tot_steps = len(trainer.train_loader) if getattr(trainer, 'train_loader', None) else 0
+        # Log clean newline milestone every 250 batches (~every 2 minutes) without \r spam
+        if tot_steps > 0 and (step % 250 == 0 or step == tot_steps):
+            ep = trainer.epoch + 1
+            tot = trainer.epochs
+            pct = (step / tot_steps) * 100
+            loss_items = getattr(trainer, 'loss_items', None)
+            box_l = float(loss_items[0]) if loss_items is not None and len(loss_items) > 0 else 0.0
+            cls_l = float(loss_items[1]) if loss_items is not None and len(loss_items) > 1 else 0.0
+            now_str = datetime.now().strftime('%H:%M:%S')
+            step_msg = f"  [{now_str}] Epoch {ep}/{tot} | Batch {step:4d}/{tot_steps} ({pct:4.1f}%) | Box Loss: {box_l:.4f} | Cls Loss: {cls_l:.4f}"
+            print(step_msg, flush=True)
+
     def on_fit_epoch_end(trainer):
         ep = trainer.epoch + 1
         tot = trainer.epochs
-        box_l = trainer.loss_items[0] if len(trainer.loss_items) > 0 else 0.0
-        cls_l = trainer.loss_items[1] if len(trainer.loss_items) > 1 else 0.0
-        log_line = f"Epoch {ep}/{tot} completed | Box Loss: {box_l:.4f} | Cls Loss: {cls_l:.4f}"
-        print(f"\n{'─'*55}\n>>> [LIVE PROGRESS] {log_line}\n{'─'*55}\n", flush=True)
+        ep_duration = (time.time() - epoch_timer[0]) / 60.0
+        tot_duration = (time.time() - train_timer) / 3600.0
+        
+        metrics = getattr(trainer, 'metrics', {}) or {}
+        map50 = metrics.get('metrics/mAP50(B)', 0.0)
+        map50_95 = metrics.get('metrics/mAP50-95(B)', 0.0)
+        p = metrics.get('metrics/precision(B)', 0.0)
+        r = metrics.get('metrics/recall(B)', 0.0)
+        
+        loss_items = getattr(trainer, 'loss_items', None)
+        t_box = float(loss_items[0]) if loss_items is not None and len(loss_items) > 0 else 0.0
+        t_cls = float(loss_items[1]) if loss_items is not None and len(loss_items) > 1 else 0.0
+        
+        now_str = datetime.now().strftime('%H:%M:%S')
+        banner = (
+            f"\n{'═'*70}\n"
+            f"  🏁 [{now_str}] [EPOCH {ep}/{tot} COMPLETED]\n"
+            f"     Train Loss    : Box = {t_box:.4f} | Cls = {t_cls:.4f}\n"
+            f"     Val Metrics   : mAP@50 = {map50:.4f} ({map50*100:.2f}%) | mAP@50-95 = {map50_95:.4f} ({map50_95*100:.2f}%)\n"
+            f"     Accuracy      : Precision = {p:.4f} ({p*100:.1f}%) | Recall = {r:.4f} ({r*100:.1f}%)\n"
+            f"     Elapsed Time  : Epoch: {ep_duration:.1f}m | Cumulative: {tot_duration:.1f}h\n"
+            f"{'═'*70}\n"
+        )
+        print(banner, flush=True)
         try:
-            with open(WORKING_DIR / 'live_progress.log', 'a') as f:
-                f.write(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - {log_line}\n")
+            with open(WORKING_DIR / 'training_live.log', 'a') as f:
+                f.write(banner + '\n')
         except Exception:
             pass
+
+    def attach_logger_callbacks(model_obj):
+        model_obj.add_callback('on_train_epoch_start', on_train_epoch_start)
+        model_obj.add_callback('on_train_batch_end', on_train_batch_end)
+        model_obj.add_callback('on_fit_epoch_end', on_fit_epoch_end)
 
     if STATE == 'RESUME':
         print(f"\n🔄 Resuming training from epoch {COMPLETED_EPOCHS}...", flush=True)
         print(f"   Loading checkpoint: {CHECKPOINT}", flush=True)
         model = YOLO(str(CHECKPOINT))
-        model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
+        attach_logger_callbacks(model)
         results = model.train(resume=True)
 
     else:  # FRESH_START
         print(f"\n🚀 Starting fresh training with {MODEL_NAME}...", flush=True)
         model = YOLO(MODEL_NAME)
-        model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
+        attach_logger_callbacks(model)
 
         # Log training start
         start_info = {

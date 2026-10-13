@@ -40,8 +40,17 @@
 # ══════════════════════════════════════════════════════════════════════════════
 
 # %%
-import subprocess
+import os
 import sys
+
+# Force unbuffered stdout so Kaggle logs stream in real-time
+os.environ['PYTHONUNBUFFERED'] = '1'
+
+# CRITICAL FOR KAGGLE (GPU T4 x2): Pin to device 0 to prevent PyTorch DDP deadlocks in Jupyter
+# Ultralytics automatically triggers DDP when >1 GPU is detected, which silently hangs on Kaggle
+os.environ['CUDA_VISIBLE_DEVICES'] = '0'
+
+import subprocess
 
 def install_packages():
     """Install required packages if not already present."""
@@ -49,13 +58,13 @@ def install_packages():
     for pkg in packages:
         try:
             __import__(pkg)
-            print(f"  ✓ {pkg} already installed")
+            print(f"  ✓ {pkg} already installed", flush=True)
         except ImportError:
-            print(f"  ⏳ Installing {pkg}...")
+            print(f"  ⏳ Installing {pkg}...", flush=True)
             subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', pkg])
-            print(f"  ✓ {pkg} installed")
+            print(f"  ✓ {pkg} installed", flush=True)
 
-print("Setting up environment...")
+print("Setting up environment...", flush=True)
 install_packages()
 
 import os
@@ -174,7 +183,8 @@ CONFIG = {
     # avoids background overfitting per Anti-UAV & WOSDETC benchmark literature)
     'epochs': 50,
     'imgsz': 640,              # Fixed 640 — matches 72.8% of dataset natively
-    'batch': -1,               # AutoBatch — finds optimal batch for your GPU
+    'batch': 32,               # Fixed batch 32 — fast, stable, fits in 15-16GB VRAM (avoids AutoBatch probe hang)
+    'device': 0,               # Enforce single GPU 0 (avoids DDP freeze on Kaggle T4x2)
     'patience': 20,            # Early stopping patience
     'optimizer': 'SGD',        # Stable convergence for large datasets
     'lr0': 0.01,               # Initial learning rate
@@ -443,10 +453,10 @@ def run_training():
         return str(best_pt)
 
     if STATE == 'RESUME':
-        print(f"\n🔄 Resuming training from epoch {COMPLETED_EPOCHS}...")
-        print(f"   Loading checkpoint: {CHECKPOINT}")
+        print(f"\n🔄 Resuming training from epoch {COMPLETED_EPOCHS}...", flush=True)
+        print(f"   Loading checkpoint: {CHECKPOINT}", flush=True)
         model = YOLO(str(CHECKPOINT))
-        results = model.train(resume=True)
+        results = model.train(resume=True, device=0)
 
     else:  # FRESH_START
         print(f"\n🚀 Starting fresh training with {MODEL_NAME}...")

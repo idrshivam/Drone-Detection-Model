@@ -40,17 +40,15 @@
 # ══════════════════════════════════════════════════════════════════════════════
 
 # %%
-import os
+import subprocess
 import sys
 
-# Force unbuffered stdout so Kaggle logs stream in real-time
-os.environ['PYTHONUNBUFFERED'] = '1'
-
-# CRITICAL FOR KAGGLE (GPU T4 x2): Pin to device 0 to prevent PyTorch DDP deadlocks in Jupyter
-# Ultralytics automatically triggers DDP when >1 GPU is detected, which silently hangs on Kaggle
-os.environ['CUDA_VISIBLE_DEVICES'] = '0'
-
-import subprocess
+# Force immediate line-buffering so Kaggle console shows logs live in real time
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+    sys.stderr.reconfigure(line_buffering=True)
+except Exception:
+    pass
 
 def install_packages():
     """Install required packages if not already present."""
@@ -58,13 +56,13 @@ def install_packages():
     for pkg in packages:
         try:
             __import__(pkg)
-            print(f"  ✓ {pkg} already installed", flush=True)
+            print(f"  ✓ {pkg} already installed")
         except ImportError:
-            print(f"  ⏳ Installing {pkg}...", flush=True)
+            print(f"  ⏳ Installing {pkg}...")
             subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', pkg])
-            print(f"  ✓ {pkg} installed", flush=True)
+            print(f"  ✓ {pkg} installed")
 
-print("Setting up environment...", flush=True)
+print("Setting up environment...")
 install_packages()
 
 import os
@@ -107,14 +105,20 @@ if not torch.cuda.is_available():
 
 # %%
 
+# ─── USER EXPLICIT PATH OVERRIDES (Optional) ─────────────────────────────────
+# Set these if you want 100% deterministic control without relying on search:
+# Example: MANUAL_CHECKPOINT_PATH = "/kaggle/input/reannotation-resultsv1/drone_training/yolo26s_drone/weights/last.pt"
+# Example: MANUAL_DATASET_PATH = "/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset"
+MANUAL_CHECKPOINT_PATH = None
+MANUAL_DATASET_PATH = None
+
 # ─── Paths ───────────────────────────────────────────────────────────────────
-# Auto-detect dataset location (works with any Kaggle dataset name)
 KAGGLE_INPUT = Path('/kaggle/input')
 WORKING_DIR = Path('/kaggle/working')
 RUNS_DIR = WORKING_DIR / 'drone_training'
 
-# Search for our dataset in Kaggle input
-DATASET_PATH = None
+# Check explicit dataset path first
+DATASET_PATH = Path(MANUAL_DATASET_PATH) if MANUAL_DATASET_PATH and Path(MANUAL_DATASET_PATH).exists() else None
 
 # 1. Check exact user Kaggle upload path and common variants
 kaggle_candidates = [
@@ -183,8 +187,7 @@ CONFIG = {
     # avoids background overfitting per Anti-UAV & WOSDETC benchmark literature)
     'epochs': 50,
     'imgsz': 640,              # Fixed 640 — matches 72.8% of dataset natively
-    'batch': 32,               # Fixed batch 32 — fast, stable, fits in 15-16GB VRAM (avoids AutoBatch probe hang)
-    'device': 0,               # Enforce single GPU 0 (avoids DDP freeze on Kaggle T4x2)
+    'batch': -1,               # AutoBatch — finds optimal batch for your GPU
     'patience': 20,            # Early stopping patience
     'optimizer': 'SGD',        # Stable convergence for large datasets
     'lr0': 0.01,               # Initial learning rate
@@ -363,8 +366,28 @@ def detect_training_state():
     last_pt = train_dir / 'weights' / 'last.pt'
     best_pt = train_dir / 'weights' / 'best.pt'
 
-    # Check if checkpoint exists in current workspace; if not, search attached Kaggle inputs
-    if not last_pt.exists() and KAGGLE_INPUT.exists():
+    # 1. Top Priority: User specified an explicit checkpoint path
+    if MANUAL_CHECKPOINT_PATH:
+        manual_ckpt = Path(MANUAL_CHECKPOINT_PATH)
+        if not manual_ckpt.exists():
+            raise FileNotFoundError(
+                f"Specified MANUAL_CHECKPOINT_PATH not found: {MANUAL_CHECKPOINT_PATH}\n"
+                f"Please verify the dataset or file path in Kaggle input."
+            )
+        print(f"\n{'═'*60}", flush=True)
+        print(f"  🎯 EXPLICIT CHECKPOINT CONFIGURED: {manual_ckpt}", flush=True)
+        src_weights_dir = manual_ckpt.parent
+        src_run_dir = src_weights_dir.parent if src_weights_dir.name == 'weights' else src_weights_dir
+        print(f"  📋 Copying run history to writable workspace: {train_dir}...", flush=True)
+        train_dir.mkdir(parents=True, exist_ok=True)
+        import shutil
+        shutil.copytree(str(src_run_dir), str(train_dir), dirs_exist_ok=True)
+        print(f"  ✓ Checkpoint successfully restored to {last_pt}", flush=True)
+        print(f"{'═'*60}\n", flush=True)
+        best_pt = train_dir / 'weights' / 'best.pt'
+
+    # 2. Check if checkpoint exists in current workspace; if not, search attached Kaggle inputs
+    elif not last_pt.exists() and KAGGLE_INPUT.exists():
         found_ckpt_file = None
         for root, _, files in os.walk(KAGGLE_INPUT):
             if 'last.pt' in files:
@@ -452,15 +475,30 @@ def run_training():
         best_pt = RUNS_DIR / 'yolo26s_drone' / 'weights' / 'best.pt'
         return str(best_pt)
 
+    def on_fit_epoch_end(trainer):
+        ep = trainer.epoch + 1
+        tot = trainer.epochs
+        box_l = trainer.loss_items[0] if len(trainer.loss_items) > 0 else 0.0
+        cls_l = trainer.loss_items[1] if len(trainer.loss_items) > 1 else 0.0
+        log_line = f"Epoch {ep}/{tot} completed | Box Loss: {box_l:.4f} | Cls Loss: {cls_l:.4f}"
+        print(f"\n{'─'*55}\n>>> [LIVE PROGRESS] {log_line}\n{'─'*55}\n", flush=True)
+        try:
+            with open(WORKING_DIR / 'live_progress.log', 'a') as f:
+                f.write(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - {log_line}\n")
+        except Exception:
+            pass
+
     if STATE == 'RESUME':
         print(f"\n🔄 Resuming training from epoch {COMPLETED_EPOCHS}...", flush=True)
         print(f"   Loading checkpoint: {CHECKPOINT}", flush=True)
         model = YOLO(str(CHECKPOINT))
-        results = model.train(resume=True, device=0)
+        model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
+        results = model.train(resume=True)
 
     else:  # FRESH_START
-        print(f"\n🚀 Starting fresh training with {MODEL_NAME}...")
+        print(f"\n🚀 Starting fresh training with {MODEL_NAME}...", flush=True)
         model = YOLO(MODEL_NAME)
+        model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
 
         # Log training start
         start_info = {

@@ -1,15 +1,79 @@
-# Ignore raw and processed datasets
+# ─────────────────────────────────────────────────────────────
+# Datasets & Raw Archives (stored on external HDD / Kaggle)
+# ─────────────────────────────────────────────────────────────
 newDatasets/
 CuratedDataset/
 KaggleDataset/
-*.tar.gz
 *.zip
+*.tar
+*.tar.gz
+*.7z
 
-# Ignore local scripts, documentation logs, scratch files
-Scripts/
-DAILY_LOG*.md
-project_context.md
+# ─────────────────────────────────────────────────────────────
+# Model Weights & Exported Engines (too large for Git history)
+# Keep in HDD Training_Results/, Kaggle Outputs, or GitHub Releases
+# ─────────────────────────────────────────────────────────────
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.pb
+*.weights
+Training_Results/**/weights/
+Training_Results/**/report_figures/
+Training_Results/**/*.jpg
+Training_Results/**/*.png
+
+# ─────────────────────────────────────────────────────────────
+# Large Media, Test Images, Videos & Bulky Binary Reports
+# ─────────────────────────────────────────────────────────────
+Evaluation_and_Testing/Test_Images/
+Evaluation_and_Testing/runs/
+Evaluation_and_Testing/detected_samples/
+Evaluation_and_Testing/test_eval_results/annotated*/
+Evaluation_and_Testing/*.jpg
+Evaluation_and_Testing/*.mp4
+Evaluation_and_Testing/*.avi
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Bulky 58.8 MB report PDF (keep on HDD / GitHub Releases)
+YOLO26s_UAV_Defense_Evaluation_Report.pdf
+Reports/YOLO26s_UAV_Defense_Evaluation_Report.pdf
+
+# Duplicate report copies (canonical Markdown report is at repo root)
+Reports/YOLO26s_UAV_Model_Report_V1.md
+Training_Results/Reannotation_V1_UAV/YOLO26s_UAV_Model_Report_V1.md
+
+# Duplicate root figures & heavy 300-DPI contact sheets
+/report_figures/
+Reports/report_figures/contact_sheet_*.png
+Reports/report_figures/three_model_visual_comparison.png
+Reports/report_figures/video_keyframe_filmstrip.png
+Reports/report_figures/video_tracking_telemetry.png
+Reports/report_figures/*.jpg
+
+# ─────────────────────────────────────────────────────────────
+# Raw Training Console Logs & Caches
+# ─────────────────────────────────────────────────────────────
+Logs/
+*.log
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .ipynb_checkpoints/
+.pytest_cache/
 .tmp/
+*.tmp
+.DS_Store
+Thumbs.db
+~$*
+
+# Local virtual environments & secrets
+.venv/
+venv/
+.env
+kaggle.json

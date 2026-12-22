@@ -1,0 +1,28 @@
+# Core deep learning & object detection
+ultralytics>=8.4.0
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Computer vision, image processing & SSIM curation
+opencv-python>=4.8.0
+Pillow>=10.0.0
+scikit-image>=0.21.0
+numpy>=1.24.0
+
+# Dataset parsing & YAML configs
+PyYAML>=6.0
+scipy>=1.10.0
+mcos-decoder>=0.1.0
+
+# Visualization, metrics & reporting
+matplotlib>=3.7.0
+python-docx>=1.1.0
+reportlab>=4.0.0
+
+# Interactive test suite (test_detector.py) & video encoding
+flask>=3.0.0
+imageio-ffmpeg>=0.4.9
+
+# Optional: Kaggle cloud workflow & 4K sliced inference (SAHI)
+# kaggle>=1.6.0
+# sahi>=0.11.15

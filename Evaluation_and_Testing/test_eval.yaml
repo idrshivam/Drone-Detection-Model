@@ -1,0 +1,7 @@
+
+path: /home/aman-singh-bhadoriya/DroneDetectionDataset
+train: images/val
+val: images/val
+test: images/test
+nc: 3
+names: ['UAV', 'helicopter', 'airplane']

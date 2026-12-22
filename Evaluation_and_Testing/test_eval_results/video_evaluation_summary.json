@@ -1,0 +1,23 @@
+{
+  "ours": {
+    "name": "YOLO26s Candidate (Our Model)",
+    "detected_frames": 226,
+    "total_sampled_frames": 286,
+    "detection_rate_pct": 79.0,
+    "mean_confidence": 0.595
+  },
+  "aradhana": {
+    "name": "Aradhana IDR (Merged Finetune)",
+    "detected_frames": 263,
+    "total_sampled_frames": 286,
+    "detection_rate_pct": 92.0,
+    "mean_confidence": 0.604
+  },
+  "utkarsh": {
+    "name": "Utkarsh IDR (RGB Finetune)",
+    "detected_frames": 170,
+    "total_sampled_frames": 286,
+    "detection_rate_pct": 59.4,
+    "mean_confidence": 0.448
+  }
+}

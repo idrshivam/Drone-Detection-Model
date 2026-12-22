@@ -1,0 +1,9 @@
+path: /kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset
+train: images/train
+val: images/val
+test: images/test
+nc: 3
+names:
+- drone
+- helicopter
+- airplane

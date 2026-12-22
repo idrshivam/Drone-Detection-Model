@@ -1,0 +1,2914 @@
+[
+  {
+    "id": 1,
+    "rel_path": "Anti_UAV_1_IR__20190926_111509_1_8_000906.jpg",
+    "filename": "Anti_UAV_1_IR__20190926_111509_1_8_000906.jpg",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "640x512",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.761,
+            "bbox": [
+              328.7,
+              285.3,
+              382.8,
+              323.0
+            ]
+          }
+        ],
+        "max_conf": 0.761,
+        "mean_conf": 0.761
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.312,
+            "bbox": [
+              326.2,
+              279.3,
+              392.8,
+              327.7
+            ]
+          }
+        ],
+        "max_conf": 0.312,
+        "mean_conf": 0.312
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_01_Anti_UAV_1_IR__20190926_111509_1_8_000906.jpg"
+  },
+  {
+    "id": 2,
+    "rel_path": "ComplexBG/0100049.jpg",
+    "filename": "0100049.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.673,
+            "bbox": [
+              2005.2,
+              1334.3,
+              2274.1,
+              1622.3
+            ]
+          }
+        ],
+        "max_conf": 0.673,
+        "mean_conf": 0.673
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_02_0100049.jpg"
+  },
+  {
+    "id": 3,
+    "rel_path": "ComplexBG/0102746.jpg",
+    "filename": "0102746.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_03_0102746.jpg"
+  },
+  {
+    "id": 4,
+    "rel_path": "ComplexBG/0102748.jpg",
+    "filename": "0102748.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_04_0102748.jpg"
+  },
+  {
+    "id": 5,
+    "rel_path": "ComplexBG/0102750.jpg",
+    "filename": "0102750.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_05_0102750.jpg"
+  },
+  {
+    "id": 6,
+    "rel_path": "ComplexBG/0102751.jpg",
+    "filename": "0102751.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_06_0102751.jpg"
+  },
+  {
+    "id": 7,
+    "rel_path": "ComplexBG/0102760.jpg",
+    "filename": "0102760.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.38,
+            "bbox": [
+              1559.6,
+              1017.8,
+              1733.8,
+              1129.4
+            ]
+          }
+        ],
+        "max_conf": 0.38,
+        "mean_conf": 0.38
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_07_0102760.jpg"
+  },
+  {
+    "id": 8,
+    "rel_path": "ComplexBG/0102996.jpg",
+    "filename": "0102996.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.453,
+            "bbox": [
+              2140.2,
+              686.1,
+              2234.6,
+              753.2
+            ]
+          }
+        ],
+        "max_conf": 0.453,
+        "mean_conf": 0.453
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_08_0102996.jpg"
+  },
+  {
+    "id": 9,
+    "rel_path": "ComplexBG/0102999.jpg",
+    "filename": "0102999.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.425,
+            "bbox": [
+              1812.0,
+              844.7,
+              1912.3,
+              918.7
+            ]
+          }
+        ],
+        "max_conf": 0.425,
+        "mean_conf": 0.425
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_09_0102999.jpg"
+  },
+  {
+    "id": 10,
+    "rel_path": "ComplexBG/0103001.jpg",
+    "filename": "0103001.jpg",
+    "category": "Complex Background Clutter",
+    "resolution": "3840x2160",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.373,
+            "bbox": [
+              2522.5,
+              732.7,
+              2627.5,
+              803.9
+            ]
+          }
+        ],
+        "max_conf": 0.373,
+        "mean_conf": 0.373
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_10_0103001.jpg"
+  },
+  {
+    "id": 11,
+    "rel_path": "DroneImages-YOLO26__Airplane-255-_jpg.rf.6b3547e9819a38dd1865f68cb587a608.jpg",
+    "filename": "DroneImages-YOLO26__Airplane-255-_jpg.rf.6b3547e9819a38dd1865f68cb587a608.jpg",
+    "category": "Fixed-Wing (Airplane)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.857,
+            "bbox": [
+              4.9,
+              137.1,
+              635.7,
+              433.2
+            ]
+          }
+        ],
+        "max_conf": 0.857,
+        "mean_conf": 0.857
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_11_DroneImages-YOLO26__Airplane-255-_jpg.rf.6b3547e9819a38dd1865f68cb587a608.jpg"
+  },
+  {
+    "id": 12,
+    "rel_path": "DroneImages-YOLO26__V_HELICOPTER_056280_012_png.rf.ea03db329d048b8dd82b55e0a8453c3c.jpg",
+    "filename": "DroneImages-YOLO26__V_HELICOPTER_056280_012_png.rf.ea03db329d048b8dd82b55e0a8453c3c.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.869,
+            "bbox": [
+              188.5,
+              197.4,
+              403.5,
+              410.3
+            ]
+          }
+        ],
+        "max_conf": 0.869,
+        "mean_conf": 0.869
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.344,
+            "bbox": [
+              198.0,
+              184.4,
+              392.3,
+              406.0
+            ]
+          }
+        ],
+        "max_conf": 0.344,
+        "mean_conf": 0.344
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_12_DroneImages-YOLO26__V_HELICOPTER_056280_012_png.rf.ea03db329d048b8dd82b55e0a8453c3c.jpg"
+  },
+  {
+    "id": 13,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-1152-_jpg.rf.8a2f8996ffae03218c55a6c404bc02af.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-1152-_jpg.rf.8a2f8996ffae03218c55a6c404bc02af.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.772,
+            "bbox": [
+              231.9,
+              258.8,
+              343.3,
+              366.7
+            ]
+          }
+        ],
+        "max_conf": 0.772,
+        "mean_conf": 0.772
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.687,
+            "bbox": [
+              236.4,
+              256.5,
+              344.5,
+              363.9
+            ]
+          }
+        ],
+        "max_conf": 0.687,
+        "mean_conf": 0.687
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_13_DroneImages-YOLO26__collision_avoidance_v3-1152-_jpg.rf.8a2f8996ffae03218c55a6c404bc02af.jpg"
+  },
+  {
+    "id": 14,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-1218-_jpg.rf.045fbe263a8dc31f4eaf08982ad56f30.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-1218-_jpg.rf.045fbe263a8dc31f4eaf08982ad56f30.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.881,
+            "bbox": [
+              60.8,
+              195.2,
+              259.0,
+              393.6
+            ]
+          }
+        ],
+        "max_conf": 0.881,
+        "mean_conf": 0.881
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_14_DroneImages-YOLO26__collision_avoidance_v3-1218-_jpg.rf.045fbe263a8dc31f4eaf08982ad56f30.jpg"
+  },
+  {
+    "id": 15,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-1280-_jpg.rf.a404d2c766434f3ca32a1a76d529464c.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-1280-_jpg.rf.a404d2c766434f3ca32a1a76d529464c.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.869,
+            "bbox": [
+              182.2,
+              234.6,
+              368.9,
+              441.7
+            ]
+          }
+        ],
+        "max_conf": 0.869,
+        "mean_conf": 0.869
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_15_DroneImages-YOLO26__collision_avoidance_v3-1280-_jpg.rf.a404d2c766434f3ca32a1a76d529464c.jpg"
+  },
+  {
+    "id": 16,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-3118-_jpg.rf.93c5ce2796e57de183cc4bddaa527eae.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-3118-_jpg.rf.93c5ce2796e57de183cc4bddaa527eae.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.681,
+            "bbox": [
+              329.4,
+              178.1,
+              366.7,
+              241.7
+            ]
+          }
+        ],
+        "max_conf": 0.681,
+        "mean_conf": 0.681
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.43,
+            "bbox": [
+              327.8,
+              180.9,
+              367.1,
+              233.7
+            ]
+          }
+        ],
+        "max_conf": 0.43,
+        "mean_conf": 0.43
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_16_DroneImages-YOLO26__collision_avoidance_v3-3118-_jpg.rf.93c5ce2796e57de183cc4bddaa527eae.jpg"
+  },
+  {
+    "id": 17,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-3232-_jpg.rf.23e1eef4499c78f559d2934ca000a66f.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-3232-_jpg.rf.23e1eef4499c78f559d2934ca000a66f.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.346,
+            "bbox": [
+              392.2,
+              220.5,
+              601.9,
+              459.3
+            ]
+          }
+        ],
+        "max_conf": 0.346,
+        "mean_conf": 0.346
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_17_DroneImages-YOLO26__collision_avoidance_v3-3232-_jpg.rf.23e1eef4499c78f559d2934ca000a66f.jpg"
+  },
+  {
+    "id": 18,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-3315-_jpg.rf.4f64abd0ab5b37a3855e4738e6aea18e.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-3315-_jpg.rf.4f64abd0ab5b37a3855e4738e6aea18e.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_18_DroneImages-YOLO26__collision_avoidance_v3-3315-_jpg.rf.4f64abd0ab5b37a3855e4738e6aea18e.jpg"
+  },
+  {
+    "id": 19,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-76-_jpg.rf.54ae8e93471e2569760d523b8a170076.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-76-_jpg.rf.54ae8e93471e2569760d523b8a170076.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 9,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.775,
+            "bbox": [
+              497.0,
+              233.8,
+              583.9,
+              333.5
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.765,
+            "bbox": [
+              220.8,
+              162.5,
+              304.0,
+              258.4
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.763,
+            "bbox": [
+              290.6,
+              261.4,
+              375.2,
+              358.3
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.762,
+            "bbox": [
+              397.2,
+              244.7,
+              481.1,
+              342.8
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.756,
+            "bbox": [
+              251.9,
+              372.8,
+              333.8,
+              468.2
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.755,
+            "bbox": [
+              143.3,
+              386.7,
+              225.2,
+              480.2
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.753,
+            "bbox": [
+              115.5,
+              180.0,
+              199.7,
+              273.6
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.747,
+            "bbox": [
+              215.6,
+              497.1,
+              298.4,
+              590.5
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.737,
+            "bbox": [
+              151.4,
+              49.9,
+              237.2,
+              150.0
+            ]
+          }
+        ],
+        "max_conf": 0.775,
+        "mean_conf": 0.757
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.272,
+            "bbox": [
+              0.0,
+              29.4,
+              234.4,
+              265.6
+            ]
+          }
+        ],
+        "max_conf": 0.272,
+        "mean_conf": 0.272
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_19_DroneImages-YOLO26__collision_avoidance_v3-76-_jpg.rf.54ae8e93471e2569760d523b8a170076.jpg"
+  },
+  {
+    "id": 20,
+    "rel_path": "DroneImages-YOLO26__collision_avoidance_v3-892-_jpg.rf.5b48f8e8366cd8520f860b3eb5c55b59.jpg",
+    "filename": "DroneImages-YOLO26__collision_avoidance_v3-892-_jpg.rf.5b48f8e8366cd8520f860b3eb5c55b59.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.288,
+            "bbox": [
+              188.1,
+              149.6,
+              427.9,
+              384.6
+            ]
+          }
+        ],
+        "max_conf": 0.288,
+        "mean_conf": 0.288
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_20_DroneImages-YOLO26__collision_avoidance_v3-892-_jpg.rf.5b48f8e8366cd8520f860b3eb5c55b59.jpg"
+  },
+  {
+    "id": 21,
+    "rel_path": "DroneImages-YOLO26__h80_jpg.rf.62c0c1f2deaba39828a314eb3f7d9868.jpg",
+    "filename": "DroneImages-YOLO26__h80_jpg.rf.62c0c1f2deaba39828a314eb3f7d9868.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.833,
+            "bbox": [
+              37.9,
+              233.7,
+              220.2,
+              457.8
+            ]
+          }
+        ],
+        "max_conf": 0.833,
+        "mean_conf": 0.833
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.567,
+            "bbox": [
+              30.2,
+              321.7,
+              210.2,
+              437.5
+            ]
+          }
+        ],
+        "max_conf": 0.567,
+        "mean_conf": 0.567
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_21_DroneImages-YOLO26__h80_jpg.rf.62c0c1f2deaba39828a314eb3f7d9868.jpg"
+  },
+  {
+    "id": 22,
+    "rel_path": "DroneImages-YOLO26__helicopter-230-_jpg.rf.fceddfd979086332c6f2e36702a106d7.jpg",
+    "filename": "DroneImages-YOLO26__helicopter-230-_jpg.rf.fceddfd979086332c6f2e36702a106d7.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.857,
+            "bbox": [
+              0.0,
+              4.2,
+              636.6,
+              614.6
+            ]
+          }
+        ],
+        "max_conf": 0.857,
+        "mean_conf": 0.857
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_22_DroneImages-YOLO26__helicopter-230-_jpg.rf.fceddfd979086332c6f2e36702a106d7.jpg"
+  },
+  {
+    "id": 23,
+    "rel_path": "DroneImages-YOLO26__helicopter-41-_jpg.rf.a790331de3236d20fdb9a6ca05545094.jpg",
+    "filename": "DroneImages-YOLO26__helicopter-41-_jpg.rf.a790331de3236d20fdb9a6ca05545094.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.645,
+            "bbox": [
+              59.6,
+              164.4,
+              573.7,
+              568.3
+            ]
+          }
+        ],
+        "max_conf": 0.645,
+        "mean_conf": 0.645
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_23_DroneImages-YOLO26__helicopter-41-_jpg.rf.a790331de3236d20fdb9a6ca05545094.jpg"
+  },
+  {
+    "id": 24,
+    "rel_path": "DroneVSbirds-YOLO26__109_jpg.rf.9326336900ebd38db57b4bf428ed607c.jpg",
+    "filename": "DroneVSbirds-YOLO26__109_jpg.rf.9326336900ebd38db57b4bf428ed607c.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.82,
+            "bbox": [
+              42.2,
+              125.5,
+              169.6,
+              259.9
+            ]
+          }
+        ],
+        "max_conf": 0.82,
+        "mean_conf": 0.82
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.716,
+            "bbox": [
+              34.1,
+              123.2,
+              167.9,
+              240.3
+            ]
+          }
+        ],
+        "max_conf": 0.716,
+        "mean_conf": 0.716
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_24_DroneVSbirds-YOLO26__109_jpg.rf.9326336900ebd38db57b4bf428ed607c.jpg"
+  },
+  {
+    "id": 25,
+    "rel_path": "DroneVSbirds-YOLO26__BirdsFlying_3521_jpg.rf.52b5250cece4b351aee9a4fd96c4fa03.jpg",
+    "filename": "DroneVSbirds-YOLO26__BirdsFlying_3521_jpg.rf.52b5250cece4b351aee9a4fd96c4fa03.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_25_DroneVSbirds-YOLO26__BirdsFlying_3521_jpg.rf.52b5250cece4b351aee9a4fd96c4fa03.jpg"
+  },
+  {
+    "id": 26,
+    "rel_path": "DroneVSbirds-YOLO26__img-12040_jpg.rf.5fc72330a07ccd469bd7c33006976894.jpg",
+    "filename": "DroneVSbirds-YOLO26__img-12040_jpg.rf.5fc72330a07ccd469bd7c33006976894.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 2,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.804,
+            "bbox": [
+              447.5,
+              521.0,
+              637.1,
+              640.0
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.695,
+            "bbox": [
+              449.9,
+              525.0,
+              577.3,
+              640.0
+            ]
+          }
+        ],
+        "max_conf": 0.804,
+        "mean_conf": 0.75
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.46,
+            "bbox": [
+              440.7,
+              515.5,
+              640.0,
+              640.0
+            ]
+          }
+        ],
+        "max_conf": 0.46,
+        "mean_conf": 0.46
+      },
+      "utkarsh": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.298,
+            "bbox": [
+              438.8,
+              479.6,
+              640.0,
+              638.0
+            ]
+          }
+        ],
+        "max_conf": 0.298,
+        "mean_conf": 0.298
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_26_DroneVSbirds-YOLO26__img-12040_jpg.rf.5fc72330a07ccd469bd7c33006976894.jpg"
+  },
+  {
+    "id": 27,
+    "rel_path": "DroneVSbirds-YOLO26__singleBirdinsky208_jpg.rf.270fc41bad6c6130c9908442e9ed97ec.jpg",
+    "filename": "DroneVSbirds-YOLO26__singleBirdinsky208_jpg.rf.270fc41bad6c6130c9908442e9ed97ec.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.49,
+            "bbox": [
+              193.6,
+              349.6,
+              323.3,
+              478.0
+            ]
+          }
+        ],
+        "max_conf": 0.49,
+        "mean_conf": 0.49
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_27_DroneVSbirds-YOLO26__singleBirdinsky208_jpg.rf.270fc41bad6c6130c9908442e9ed97ec.jpg"
+  },
+  {
+    "id": 28,
+    "rel_path": "Drone_Detection_Master__V_HELICOPTER_029_000085.jpg",
+    "filename": "Drone_Detection_Master__V_HELICOPTER_029_000085.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x512",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.714,
+            "bbox": [
+              281.6,
+              166.1,
+              356.9,
+              239.9
+            ]
+          }
+        ],
+        "max_conf": 0.714,
+        "mean_conf": 0.714
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.454,
+            "bbox": [
+              280.4,
+              165.4,
+              360.1,
+              233.7
+            ]
+          }
+        ],
+        "max_conf": 0.454,
+        "mean_conf": 0.454
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_28_Drone_Detection_Master__V_HELICOPTER_029_000085.jpg"
+  },
+  {
+    "id": 29,
+    "rel_path": "Drone_Detection_Master__V_HELICOPTER_029_000130.jpg",
+    "filename": "Drone_Detection_Master__V_HELICOPTER_029_000130.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x512",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.672,
+            "bbox": [
+              299.9,
+              161.0,
+              341.6,
+              242.3
+            ]
+          }
+        ],
+        "max_conf": 0.672,
+        "mean_conf": 0.672
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_29_Drone_Detection_Master__V_HELICOPTER_029_000130.jpg"
+  },
+  {
+    "id": 30,
+    "rel_path": "Drones_Detection_v6i__V_AIRPLANE_003_frame_0002_jpg.rf.daa0142c98bf8fe97752720565c7879f.jpg",
+    "filename": "Drones_Detection_v6i__V_AIRPLANE_003_frame_0002_jpg.rf.daa0142c98bf8fe97752720565c7879f.jpg",
+    "category": "Fixed-Wing (Airplane)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.742,
+            "bbox": [
+              290.0,
+              304.5,
+              346.6,
+              339.5
+            ]
+          }
+        ],
+        "max_conf": 0.742,
+        "mean_conf": 0.742
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.669,
+            "bbox": [
+              285.9,
+              302.1,
+              350.2,
+              342.3
+            ]
+          }
+        ],
+        "max_conf": 0.669,
+        "mean_conf": 0.669
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_30_Drones_Detection_v6i__V_AIRPLANE_003_frame_0002_jpg.rf.daa0142c98bf8fe97752720565c7879f.jpg"
+  },
+  {
+    "id": 31,
+    "rel_path": "Drones_Detection_v6i__V_AIRPLANE_008_frame_0004_jpg.rf.1b89c88ba318144f15023972408fe5e8.jpg",
+    "filename": "Drones_Detection_v6i__V_AIRPLANE_008_frame_0004_jpg.rf.1b89c88ba318144f15023972408fe5e8.jpg",
+    "category": "Fixed-Wing (Airplane)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.732,
+            "bbox": [
+              268.4,
+              232.3,
+              356.9,
+              288.7
+            ]
+          }
+        ],
+        "max_conf": 0.732,
+        "mean_conf": 0.732
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.725,
+            "bbox": [
+              264.1,
+              229.9,
+              363.4,
+              292.8
+            ]
+          }
+        ],
+        "max_conf": 0.725,
+        "mean_conf": 0.725
+      },
+      "utkarsh": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.481,
+            "bbox": [
+              270.6,
+              241.9,
+              356.1,
+              286.0
+            ]
+          }
+        ],
+        "max_conf": 0.481,
+        "mean_conf": 0.481
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_31_Drones_Detection_v6i__V_AIRPLANE_008_frame_0004_jpg.rf.1b89c88ba318144f15023972408fe5e8.jpg"
+  },
+  {
+    "id": 32,
+    "rel_path": "Drones_Detection_v6i__V_AIRPLANE_038_frame_0001_jpg.rf.862f6029d94db39b12eeb0e26be7db3c.jpg",
+    "filename": "Drones_Detection_v6i__V_AIRPLANE_038_frame_0001_jpg.rf.862f6029d94db39b12eeb0e26be7db3c.jpg",
+    "category": "Fixed-Wing (Airplane)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.823,
+            "bbox": [
+              211.9,
+              276.3,
+              426.5,
+              398.5
+            ]
+          }
+        ],
+        "max_conf": 0.823,
+        "mean_conf": 0.823
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.603,
+            "bbox": [
+              208.6,
+              298.4,
+              419.8,
+              401.0
+            ]
+          }
+        ],
+        "max_conf": 0.603,
+        "mean_conf": 0.603
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_32_Drones_Detection_v6i__V_AIRPLANE_038_frame_0001_jpg.rf.862f6029d94db39b12eeb0e26be7db3c.jpg"
+  },
+  {
+    "id": 33,
+    "rel_path": "Drones_Detection_v6i__V_DRONE_030_frame_0001_jpg.rf.bc998e3dff8566c585aeaa0106efafeb.jpg",
+    "filename": "Drones_Detection_v6i__V_DRONE_030_frame_0001_jpg.rf.bc998e3dff8566c585aeaa0106efafeb.jpg",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.397,
+            "bbox": [
+              413.4,
+              400.2,
+              437.5,
+              425.0
+            ]
+          }
+        ],
+        "max_conf": 0.397,
+        "mean_conf": 0.397
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_33_Drones_Detection_v6i__V_DRONE_030_frame_0001_jpg.rf.bc998e3dff8566c585aeaa0106efafeb.jpg"
+  },
+  {
+    "id": 34,
+    "rel_path": "Drones_Detection_v6i__V_HELICOPTER_001_frame_0002_jpg.rf.dc007694113ea6271d91317541ea77ee.jpg",
+    "filename": "Drones_Detection_v6i__V_HELICOPTER_001_frame_0002_jpg.rf.dc007694113ea6271d91317541ea77ee.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.793,
+            "bbox": [
+              272.2,
+              161.9,
+              407.4,
+              280.7
+            ]
+          }
+        ],
+        "max_conf": 0.793,
+        "mean_conf": 0.793
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.553,
+            "bbox": [
+              272.0,
+              159.9,
+              411.0,
+              270.9
+            ]
+          }
+        ],
+        "max_conf": 0.553,
+        "mean_conf": 0.553
+      },
+      "utkarsh": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.269,
+            "bbox": [
+              276.8,
+              175.2,
+              407.8,
+              280.7
+            ]
+          }
+        ],
+        "max_conf": 0.269,
+        "mean_conf": 0.269
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_34_Drones_Detection_v6i__V_HELICOPTER_001_frame_0002_jpg.rf.dc007694113ea6271d91317541ea77ee.jpg"
+  },
+  {
+    "id": 35,
+    "rel_path": "Drones_Detection_v6i__V_HELICOPTER_038_frame_0001_jpg.rf.b5610c55be7b575fdaaebc3703e0a0c0.jpg",
+    "filename": "Drones_Detection_v6i__V_HELICOPTER_038_frame_0001_jpg.rf.b5610c55be7b575fdaaebc3703e0a0c0.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.547,
+            "bbox": [
+              304.4,
+              278.9,
+              350.1,
+              346.7
+            ]
+          }
+        ],
+        "max_conf": 0.547,
+        "mean_conf": 0.547
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_35_Drones_Detection_v6i__V_HELICOPTER_038_frame_0001_jpg.rf.b5610c55be7b575fdaaebc3703e0a0c0.jpg"
+  },
+  {
+    "id": 36,
+    "rel_path": "Drones_Detection_v6i__V_HELICOPTER_042_frame_0001_jpg.rf.25f3524df0974a71f911ab694e5b86f8.jpg",
+    "filename": "Drones_Detection_v6i__V_HELICOPTER_042_frame_0001_jpg.rf.25f3524df0974a71f911ab694e5b86f8.jpg",
+    "category": "Rotary-Wing (Helicopter)",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.732,
+            "bbox": [
+              236.2,
+              344.9,
+              354.6,
+              441.4
+            ]
+          }
+        ],
+        "max_conf": 0.732,
+        "mean_conf": 0.732
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_36_Drones_Detection_v6i__V_HELICOPTER_042_frame_0001_jpg.rf.25f3524df0974a71f911ab694e5b86f8.jpg"
+  },
+  {
+    "id": 37,
+    "rel_path": "detected_DroneImages-YOLO26__collision_avoidance_v3-2789-_jpg.rf.718c4eb8875311e33fbee585ca69f0ab.jpg",
+    "filename": "detected_DroneImages-YOLO26__collision_avoidance_v3-2789-_jpg.rf.718c4eb8875311e33fbee585ca69f0ab.jpg",
+    "category": "Air-to-Air Collision Avoidance",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_37_detected_DroneImages-YOLO26__collision_avoidance_v3-2789-_jpg.rf.718c4eb8875311e33fbee585ca69f0ab.jpg"
+  },
+  {
+    "id": 38,
+    "rel_path": "detected_RNAR5RtYN4ad83Be8oFF3C.webp",
+    "filename": "detected_RNAR5RtYN4ad83Be8oFF3C.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "860x484",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.372,
+            "bbox": [
+              371.7,
+              55.6,
+              692.8,
+              375.0
+            ]
+          }
+        ],
+        "max_conf": 0.372,
+        "mean_conf": 0.372
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_38_detected_RNAR5RtYN4ad83Be8oFF3C.jpg"
+  },
+  {
+    "id": 39,
+    "rel_path": "detected_iWG3jPxHdXkqbjTkSK4hp8.webp",
+    "filename": "detected_iWG3jPxHdXkqbjTkSK4hp8.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x281",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.733,
+            "bbox": [
+              90.9,
+              122.8,
+              257.9,
+              260.3
+            ]
+          }
+        ],
+        "max_conf": 0.733,
+        "mean_conf": 0.733
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_39_detected_iWG3jPxHdXkqbjTkSK4hp8.jpg"
+  },
+  {
+    "id": 40,
+    "rel_path": "detected_lonely-bird-flying-in-blue-evening-sky-photo.webp",
+    "filename": "detected_lonely-bird-flying-in-blue-evening-sky-photo.webp",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "525x350",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.591,
+            "bbox": [
+              270.0,
+              148.3,
+              316.1,
+              182.6
+            ]
+          }
+        ],
+        "max_conf": 0.591,
+        "mean_conf": 0.591
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_40_detected_lonely-bird-flying-in-blue-evening-sky-photo.jpg"
+  },
+  {
+    "id": 41,
+    "rel_path": "detected_low-angle-shot-bird-flying-cloudy-sky-daytime_181624-18823.jpg_ga=GA1.1.38270048.webp",
+    "filename": "detected_low-angle-shot-bird-flying-cloudy-sky-daytime_181624-18823.jpg_ga=GA1.1.38270048.webp",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "740x555",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.341,
+            "bbox": [
+              203.9,
+              214.5,
+              260.8,
+              254.4
+            ]
+          }
+        ],
+        "max_conf": 0.341,
+        "mean_conf": 0.341
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_41_detected_low-angle-shot-bird-flying-cloudy-sky-daytime_181624-18823.jpg_ga=GA1.1.38270048.jpg"
+  },
+  {
+    "id": 42,
+    "rel_path": "drone-flying-in-air-catch-by-operator-hand.webp",
+    "filename": "drone-flying-in-air-catch-by-operator-hand.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "612x408",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.831,
+            "bbox": [
+              68.0,
+              52.5,
+              422.6,
+              191.1
+            ]
+          }
+        ],
+        "max_conf": 0.831,
+        "mean_conf": 0.831
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.655,
+            "bbox": [
+              141.6,
+              52.9,
+              370.8,
+              193.8
+            ]
+          }
+        ],
+        "max_conf": 0.655,
+        "mean_conf": 0.655
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_42_drone-flying-in-air-catch-by-operator-hand.jpg"
+  },
+  {
+    "id": 43,
+    "rel_path": "drone-vs-bird-v1i__DRONE_005956_jpg.rf.a118b43f03f24b3a27b71001ccb88324.jpg",
+    "filename": "drone-vs-bird-v1i__DRONE_005956_jpg.rf.a118b43f03f24b3a27b71001ccb88324.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.651,
+            "bbox": [
+              286.2,
+              209.0,
+              341.7,
+              270.3
+            ]
+          }
+        ],
+        "max_conf": 0.651,
+        "mean_conf": 0.651
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.538,
+            "bbox": [
+              281.6,
+              210.3,
+              347.9,
+              271.1
+            ]
+          }
+        ],
+        "max_conf": 0.538,
+        "mean_conf": 0.538
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_43_drone-vs-bird-v1i__DRONE_005956_jpg.rf.a118b43f03f24b3a27b71001ccb88324.jpg"
+  },
+  {
+    "id": 44,
+    "rel_path": "drone-vs-bird-v1i__DRONE_005960_jpg.rf.69ffef2c96352dc3abf3c172cab31071.jpg",
+    "filename": "drone-vs-bird-v1i__DRONE_005960_jpg.rf.69ffef2c96352dc3abf3c172cab31071.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.664,
+            "bbox": [
+              299.8,
+              190.3,
+              355.4,
+              250.2
+            ]
+          }
+        ],
+        "max_conf": 0.664,
+        "mean_conf": 0.664
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.663,
+            "bbox": [
+              297.7,
+              193.2,
+              358.4,
+              249.5
+            ]
+          }
+        ],
+        "max_conf": 0.663,
+        "mean_conf": 0.663
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_44_drone-vs-bird-v1i__DRONE_005960_jpg.rf.69ffef2c96352dc3abf3c172cab31071.jpg"
+  },
+  {
+    "id": 45,
+    "rel_path": "drone-vs-bird-v1i__f0cb4e67-c10a-4c36-9b14-73aae7c54d4a_jpg.rf.3703ad206ab4e7903462ac40319872e6.jpg",
+    "filename": "drone-vs-bird-v1i__f0cb4e67-c10a-4c36-9b14-73aae7c54d4a_jpg.rf.3703ad206ab4e7903462ac40319872e6.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_45_drone-vs-bird-v1i__f0cb4e67-c10a-4c36-9b14-73aae7c54d4a_jpg.rf.3703ad206ab4e7903462ac40319872e6.jpg"
+  },
+  {
+    "id": 46,
+    "rel_path": "drone-vs-bird-v1i__pic_1074_jpg.rf.0a313cb35955973ece37ba114dac2e00.jpg",
+    "filename": "drone-vs-bird-v1i__pic_1074_jpg.rf.0a313cb35955973ece37ba114dac2e00.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.509,
+            "bbox": [
+              102.9,
+              0.0,
+              640.0,
+              640.0
+            ]
+          }
+        ],
+        "max_conf": 0.509,
+        "mean_conf": 0.509
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_46_drone-vs-bird-v1i__pic_1074_jpg.rf.0a313cb35955973ece37ba114dac2e00.jpg"
+  },
+  {
+    "id": 47,
+    "rel_path": "drone-vs-bird-v1i__video17_648_JPEG_jpg.rf.2b0b13f24d50a97c9578c1dd3e93ba24.jpg",
+    "filename": "drone-vs-bird-v1i__video17_648_JPEG_jpg.rf.2b0b13f24d50a97c9578c1dd3e93ba24.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.729,
+            "bbox": [
+              267.1,
+              272.9,
+              424.2,
+              341.3
+            ]
+          }
+        ],
+        "max_conf": 0.729,
+        "mean_conf": 0.729
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.779,
+            "bbox": [
+              256.4,
+              277.9,
+              427.2,
+              342.4
+            ]
+          }
+        ],
+        "max_conf": 0.779,
+        "mean_conf": 0.779
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_47_drone-vs-bird-v1i__video17_648_JPEG_jpg.rf.2b0b13f24d50a97c9578c1dd3e93ba24.jpg"
+  },
+  {
+    "id": 48,
+    "rel_path": "drone-vs-bird-v1i__video18_97_JPEG_jpg.rf.65cdba22d29d1662da7bb2d4e1486553.jpg",
+    "filename": "drone-vs-bird-v1i__video18_97_JPEG_jpg.rf.65cdba22d29d1662da7bb2d4e1486553.jpg",
+    "category": "Avian Confuser / Bird Discrimination",
+    "resolution": "640x640",
+    "models": {
+      "ours": {
+        "count": 2,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.668,
+            "bbox": [
+              407.7,
+              149.9,
+              459.0,
+              201.0
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.591,
+            "bbox": [
+              87.9,
+              169.2,
+              133.7,
+              210.4
+            ]
+          }
+        ],
+        "max_conf": 0.668,
+        "mean_conf": 0.629
+      },
+      "aradhana": {
+        "count": 2,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.623,
+            "bbox": [
+              403.7,
+              150.0,
+              461.9,
+              200.9
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.61,
+            "bbox": [
+              87.0,
+              169.9,
+              136.7,
+              210.0
+            ]
+          }
+        ],
+        "max_conf": 0.623,
+        "mean_conf": 0.617
+      },
+      "utkarsh": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.581,
+            "bbox": [
+              88.4,
+              173.3,
+              130.2,
+              206.5
+            ]
+          }
+        ],
+        "max_conf": 0.581,
+        "mean_conf": 0.581
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_48_drone-vs-bird-v1i__video18_97_JPEG_jpg.rf.65cdba22d29d1662da7bb2d4e1486553.jpg"
+  },
+  {
+    "id": 49,
+    "rel_path": "img1.webp",
+    "filename": "img1.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x281",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.759,
+            "bbox": [
+              248.1,
+              46.5,
+              324.9,
+              105.7
+            ]
+          }
+        ],
+        "max_conf": 0.759,
+        "mean_conf": 0.759
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.294,
+            "bbox": [
+              246.3,
+              46.2,
+              328.6,
+              103.4
+            ]
+          }
+        ],
+        "max_conf": 0.294,
+        "mean_conf": 0.294
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_49_img1.jpg"
+  },
+  {
+    "id": 50,
+    "rel_path": "img10.webp",
+    "filename": "img10.webp",
+    "category": "Multi-UAV Swarm Formation",
+    "resolution": "625x350",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_50_img10.jpg"
+  },
+  {
+    "id": 51,
+    "rel_path": "img11.webp",
+    "filename": "img11.webp",
+    "category": "Multi-UAV Swarm Formation",
+    "resolution": "500x359",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.843,
+            "bbox": [
+              215.7,
+              37.9,
+              366.1,
+              158.4
+            ]
+          }
+        ],
+        "max_conf": 0.843,
+        "mean_conf": 0.843
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.579,
+            "bbox": [
+              213.4,
+              53.9,
+              357.3,
+              154.3
+            ]
+          }
+        ],
+        "max_conf": 0.579,
+        "mean_conf": 0.579
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_51_img11.jpg"
+  },
+  {
+    "id": 52,
+    "rel_path": "img12.webp",
+    "filename": "img12.webp",
+    "category": "Multi-UAV Swarm Formation",
+    "resolution": "500x281",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_52_img12.jpg"
+  },
+  {
+    "id": 53,
+    "rel_path": "img13.webp",
+    "filename": "img13.webp",
+    "category": "Multi-UAV Swarm Formation",
+    "resolution": "500x432",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_53_img13.jpg"
+  },
+  {
+    "id": 54,
+    "rel_path": "img14.webp",
+    "filename": "img14.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x334",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_54_img14.jpg"
+  },
+  {
+    "id": 55,
+    "rel_path": "img15.webp",
+    "filename": "img15.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x333",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 2,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.324,
+            "bbox": [
+              261.7,
+              122.1,
+              304.0,
+              155.6
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.316,
+            "bbox": [
+              324.7,
+              183.4,
+              355.3,
+              202.8
+            ]
+          }
+        ],
+        "max_conf": 0.324,
+        "mean_conf": 0.32
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_55_img15.jpg"
+  },
+  {
+    "id": 56,
+    "rel_path": "img2.webp",
+    "filename": "img2.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x331",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.761,
+            "bbox": [
+              77.3,
+              53.5,
+              172.9,
+              113.6
+            ]
+          }
+        ],
+        "max_conf": 0.761,
+        "mean_conf": 0.761
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.686,
+            "bbox": [
+              77.3,
+              53.7,
+              172.9,
+              111.9
+            ]
+          }
+        ],
+        "max_conf": 0.686,
+        "mean_conf": 0.686
+      },
+      "utkarsh": {
+        "count": 2,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.321,
+            "bbox": [
+              2.4,
+              132.0,
+              182.1,
+              317.9
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.276,
+            "bbox": [
+              71.7,
+              60.1,
+              165.4,
+              107.7
+            ]
+          }
+        ],
+        "max_conf": 0.321,
+        "mean_conf": 0.298
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_56_img2.jpg"
+  },
+  {
+    "id": 57,
+    "rel_path": "img3.webp",
+    "filename": "img3.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x334",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.346,
+            "bbox": [
+              95.1,
+              66.9,
+              354.2,
+              249.2
+            ]
+          }
+        ],
+        "max_conf": 0.346,
+        "mean_conf": 0.346
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_57_img3.jpg"
+  },
+  {
+    "id": 58,
+    "rel_path": "img4.webp",
+    "filename": "img4.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x500",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.802,
+            "bbox": [
+              26.9,
+              33.2,
+              480.9,
+              447.8
+            ]
+          }
+        ],
+        "max_conf": 0.802,
+        "mean_conf": 0.802
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_58_img4.jpg"
+  },
+  {
+    "id": 59,
+    "rel_path": "img5.webp",
+    "filename": "img5.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x250",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.775,
+            "bbox": [
+              14.9,
+              76.8,
+              449.8,
+              180.8
+            ]
+          }
+        ],
+        "max_conf": 0.775,
+        "mean_conf": 0.775
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.436,
+            "bbox": [
+              121.9,
+              75.2,
+              309.3,
+              175.7
+            ]
+          }
+        ],
+        "max_conf": 0.436,
+        "mean_conf": 0.436
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_59_img5.jpg"
+  },
+  {
+    "id": 60,
+    "rel_path": "img6.webp",
+    "filename": "img6.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x375",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.743,
+            "bbox": [
+              195.9,
+              161.9,
+              354.0,
+              246.7
+            ]
+          }
+        ],
+        "max_conf": 0.743,
+        "mean_conf": 0.743
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.747,
+            "bbox": [
+              205.7,
+              167.5,
+              348.2,
+              235.2
+            ]
+          }
+        ],
+        "max_conf": 0.747,
+        "mean_conf": 0.747
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_60_img6.jpg"
+  },
+  {
+    "id": 61,
+    "rel_path": "img7.webp",
+    "filename": "img7.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x281",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.545,
+            "bbox": [
+              228.3,
+              56.4,
+              275.0,
+              100.0
+            ]
+          }
+        ],
+        "max_conf": 0.545,
+        "mean_conf": 0.545
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_61_img7.jpg"
+  },
+  {
+    "id": 62,
+    "rel_path": "img8.webp",
+    "filename": "img8.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "500x281",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_62_img8.jpg"
+  },
+  {
+    "id": 63,
+    "rel_path": "img9.webp",
+    "filename": "img9.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "612x408",
+    "models": {
+      "ours": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "aradhana": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_63_img9.jpg"
+  },
+  {
+    "id": 64,
+    "rel_path": "men-operate-drones.webp",
+    "filename": "men-operate-drones.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "612x408",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.732,
+            "bbox": [
+              173.0,
+              119.0,
+              259.7,
+              179.2
+            ]
+          }
+        ],
+        "max_conf": 0.732,
+        "mean_conf": 0.732
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.757,
+            "bbox": [
+              171.9,
+              124.2,
+              259.9,
+              170.1
+            ]
+          }
+        ],
+        "max_conf": 0.757,
+        "mean_conf": 0.757
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_64_men-operate-drones.jpg"
+  },
+  {
+    "id": 65,
+    "rel_path": "technician-operating-uav-octocopter-flying-background-park-36709471.webp",
+    "filename": "technician-operating-uav-octocopter-flying-background-park-36709471.webp",
+    "category": "Tactical Aerial / Ground Deployment",
+    "resolution": "800x534",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.81,
+            "bbox": [
+              143.5,
+              0.0,
+              776.7,
+              307.6
+            ]
+          }
+        ],
+        "max_conf": 0.81,
+        "mean_conf": 0.81
+      },
+      "aradhana": {
+        "count": 2,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.482,
+            "bbox": [
+              166.5,
+              1.7,
+              464.4,
+              143.3
+            ]
+          },
+          {
+            "cls": "drone",
+            "conf": 0.475,
+            "bbox": [
+              315.2,
+              7.8,
+              614.8,
+              241.3
+            ]
+          }
+        ],
+        "max_conf": 0.482,
+        "mean_conf": 0.478
+      },
+      "utkarsh": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.273,
+            "bbox": [
+              181.7,
+              0.0,
+              395.9,
+              105.4
+            ]
+          }
+        ],
+        "max_conf": 0.273,
+        "mean_conf": 0.273
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_65_technician-operating-uav-octocopter-flying-background-park-36709471.jpg"
+  },
+  {
+    "id": 66,
+    "rel_path": "unmanned-aerial-vehicle-flying-over-a-desert.webp",
+    "filename": "unmanned-aerial-vehicle-flying-over-a-desert.webp",
+    "category": "Desert Horizon Camouflage",
+    "resolution": "612x408",
+    "models": {
+      "ours": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.689,
+            "bbox": [
+              35.4,
+              18.5,
+              372.9,
+              112.7
+            ]
+          }
+        ],
+        "max_conf": 0.689,
+        "mean_conf": 0.689
+      },
+      "aradhana": {
+        "count": 1,
+        "detections": [
+          {
+            "cls": "drone",
+            "conf": 0.469,
+            "bbox": [
+              118.7,
+              22.1,
+              348.0,
+              100.8
+            ]
+          }
+        ],
+        "max_conf": 0.469,
+        "mean_conf": 0.469
+      },
+      "utkarsh": {
+        "count": 0,
+        "detections": [],
+        "max_conf": 0.0,
+        "mean_conf": 0.0
+      }
+    },
+    "annotated_path": "/home/aman-singh-bhadoriya/DroneDetectionDataset/test_eval_results/annotated/test_66_unmanned-aerial-vehicle-flying-over-a-desert.jpg"
+  }
+]

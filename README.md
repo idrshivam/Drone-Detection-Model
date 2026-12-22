@@ -72,11 +72,18 @@ Aman@idr-DroneDetectionModel/
 └── Reports/report_figures/                    # Lightweight summary charts (PNG)
 ```
 
+### Tracked Essential Weights & Reports
+This private repository tracks the essential handover binaries directly (~171 MB total):
+- `Training_Results/Reannotation_V1_UAV/drone_training/yolo26s_drone/weights/best.pt` (38.5 MB — **Final Run 2 best**)
+- `Training_Results/Reannotation_V1_UAV/drone_training/yolo26s_drone/weights/last.pt` (38.5 MB — Run 2 resume checkpoint)
+- `Training_Results/V1Result_3Class/results/drone_training/yolo26s_drone/weights/best.pt` (38.5 MB — Run 1 3-class baseline best)
+- `YOLO26s_UAV_Defense_Evaluation_Report.pdf` (56.1 MB — 15-page defense benchmark report)
+
 ### Stored Externally (Excluded from Git via `.gitignore`)
-To keep the repository fast, clean, and within GitHub limits, the following stay on the **HDD (`Aman@idr-DroneDetectionModel/`)** or Kaggle:
+To keep the repository manageable, the following stay on the **HDD (`Aman@idr-DroneDetectionModel/`)** or Kaggle:
 - **Datasets & raw archives:** `CuratedDataset/` (113,993 pairs), `newDatasets/`, `OneDrive_1_10-16-2026*.zip` (13.4 GB)
-- **Model checkpoints (`*.pt`):** `Training_Results/**/weights/` (~38.5 MB per checkpoint)
-- **Test media & heavy reports:** `Evaluation_and_Testing/Test_Images/`, `runs/`, `detected_samples/`, `YOLO26s_UAV_Defense_Evaluation_Report.pdf` (58.8 MB), 300-DPI contact sheets
+- **Intermediate checkpoints:** `epoch0.pt`–`epoch35.pt`, Run 1 `last.pt`, and duplicate base `yolo26*.pt` files
+- **Test media & duplicate outputs:** `Evaluation_and_Testing/Test_Images/`, `runs/`, `detected_samples/`, duplicate `Reports/YOLO26s_UAV_Defense_Evaluation_Report.pdf`, 300-DPI contact sheets
 - **Raw verbose console logs:** `Logs/Kaggle_Training_Logs/`
 
 ---

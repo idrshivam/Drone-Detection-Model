@@ -10,8 +10,9 @@ KaggleDataset/
 *.7z
 
 # ─────────────────────────────────────────────────────────────
-# Model Weights & Exported Engines (too large for Git history)
-# Keep in HDD Training_Results/, Kaggle Outputs, or GitHub Releases
+# Model Weights & Exported Engines
+# Track only essential handover checkpoints (un-ignored below);
+# ignore intermediate epoch*.pt and duplicate base weights.
 # ─────────────────────────────────────────────────────────────
 *.pt
 *.pth
@@ -20,7 +21,9 @@ KaggleDataset/
 *.tflite
 *.pb
 *.weights
-Training_Results/**/weights/
+!Training_Results/Reannotation_V1_UAV/drone_training/yolo26s_drone/weights/best.pt
+!Training_Results/Reannotation_V1_UAV/drone_training/yolo26s_drone/weights/last.pt
+!Training_Results/V1Result_3Class/results/drone_training/yolo26s_drone/weights/best.pt
 Training_Results/**/report_figures/
 Training_Results/**/*.jpg
 Training_Results/**/*.png
@@ -40,8 +43,7 @@ Evaluation_and_Testing/*.avi
 *.mov
 *.mkv
 
-# Bulky 58.8 MB report PDF (keep on HDD / GitHub Releases)
-YOLO26s_UAV_Defense_Evaluation_Report.pdf
+# Duplicate 58.8 MB report copy (canonical PDF is tracked at repo root)
 Reports/YOLO26s_UAV_Defense_Evaluation_Report.pdf
 
 # Duplicate report copies (canonical Markdown report is at repo root)

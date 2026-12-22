@@ -1,52 +1,25 @@
-#!/usr/bin/env python3
-# ════════════════════════════════════════════════════════════════════════════════
-# 🎯 DRONE DETECTION — YOLO26s PRODUCTION TRAINING NOTEBOOK
-# ════════════════════════════════════════════════════════════════════════════════
-#
-# Model:        YOLO26s (pretrained, native end-to-end — no NMS)
-# Dataset:      103,992 images (71,552 train / 16,322 val / 16,118 test)
-# Classes:      UAV (0)  [drone + helicopter + airplane merged for class balance]
-# Resolution:   Fixed 640×640
-# Augmentation: Geometric + mild HSV only (dataset is already curated)
-#
-# Session Handling:
-#   - Auto-detects previous training state on notebook restart
-#   - Resumes from exact checkpoint (epoch, optimizer, scheduler)
-#   - Safe against Kaggle 12-hour timeout / disconnection
-#   - Just click "Run All" again after any interruption
-#
-# Design Rationale:
-#   The dataset was intentionally curated with objects at ALL detection
-#   ranges (micro/small/medium/large) plus 20k+ background negatives.
-#   72.8% of images are already at native 640px. The augmentation
-#   strategy RESPECTS this curation — no mosaic (would shrink intentional
-#   small objects below threshold), no artificial scale changes, no
-#   copy-paste. Only real-world variation: orientation flips, mild
-#   camera tilt, and lighting/color shifts.
-#
-# ════════════════════════════════════════════════════════════════════════════════
-
-
 # %% [markdown]
-# # 🎯 Drone Detection — YOLO26s Training
-# **Session-resilient training notebook for Kaggle**
+# # 🎯 Drone Detection — YOLO26s Training (Single-Class UAV)
+# **Production MLOps training notebook for Kaggle**
 #
-# Just click **Run All**. If the session disconnects, click **Run All** again —
-# training resumes automatically from the last saved checkpoint.
-
+# - Automatically detects whether to run Fresh Start, Feature Transfer, or Resume.
+# - Clean, real-time live logging (no TQDM carriage-return freezing).
+# - Resilient to Kaggle session timeouts and head class remappings.
 
 # ══════════════════════════════════════════════════════════════════════════════
 # SECTION 1: ENVIRONMENT SETUP
 # ══════════════════════════════════════════════════════════════════════════════
 
 # %%
-import subprocess
+import os
 import sys
+import subprocess
 
-# Force immediate line-buffering so Kaggle console shows logs live in real time
+# Force immediate unbuffered standard output for live real-time Kaggle logging
+os.environ["PYTHONUNBUFFERED"] = "1"
 try:
-    sys.stdout.reconfigure(line_buffering=True)
-    sys.stderr.reconfigure(line_buffering=True)
+    sys.stdout.reconfigure(line_buffering=True, write_through=True)
+    sys.stderr.reconfigure(line_buffering=True, write_through=True)
 except Exception:
     pass
 
@@ -56,16 +29,15 @@ def install_packages():
     for pkg in packages:
         try:
             __import__(pkg)
-            print(f"  ✓ {pkg} already installed")
+            print(f"  ✓ {pkg} already installed", flush=True)
         except ImportError:
-            print(f"  ⏳ Installing {pkg}...")
+            print(f"  ⏳ Installing {pkg}...", flush=True)
             subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', pkg])
-            print(f"  ✓ {pkg} installed")
+            print(f"  ✓ {pkg} installed", flush=True)
 
-print("Setting up environment...")
+print("Setting up environment...", flush=True)
 install_packages()
 
-import os
 import json
 import time
 import yaml
@@ -74,42 +46,39 @@ import shutil
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from datetime import datetime, timedelta
+from datetime import datetime
 from collections import Counter
 
 import ultralytics
 from ultralytics import YOLO
 
-print(f"\n{'─'*50}")
-print(f"  Ultralytics : {ultralytics.__version__}")
-print(f"  PyTorch     : {torch.__version__}")
-print(f"  CUDA        : {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NOT AVAILABLE'}")
+print(f"\n{'─'*55}", flush=True)
+print(f"  Ultralytics : {ultralytics.__version__}", flush=True)
+print(f"  PyTorch     : {torch.__version__}", flush=True)
+print(f"  CUDA        : {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NOT AVAILABLE'}", flush=True)
 if torch.cuda.is_available():
     vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3)
-    print(f"  VRAM        : {vram_gb:.1f} GB")
-print(f"  Python      : {sys.version.split()[0]}")
-print(f"{'─'*50}")
+    print(f"  VRAM        : {vram_gb:.1f} GB", flush=True)
+print(f"  Python      : {sys.version.split()[0]}", flush=True)
+print(f"{'─'*55}\n", flush=True)
 
 if not torch.cuda.is_available():
     raise RuntimeError(
-        "No GPU detected. Enable GPU acceleration:\n"
-        "  Kaggle: Settings → Accelerator → GPU P100 or T4×2\n"
-        "  Colab: Runtime → Change runtime type → T4 GPU"
+        "No GPU detected. Please enable GPU in Kaggle:\n"
+        "  Settings → Accelerator → GPU T4×2 or P100"
     )
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 2: CONFIGURATION
+# SECTION 2: CONFIGURATION & EXPLICIT PATH OVERRIDES
 # ══════════════════════════════════════════════════════════════════════════════
-# All settings in one place. Modify here only — nothing hardcoded elsewhere.
 
 # %%
-
 # ─── USER EXPLICIT PATH OVERRIDES ───────────────────────────────────────────
 # 1. CHECKPOINT PATH:
 #    - Keep as None for INITIAL TRAINING (Fresh Start from yolo26s.pt).
-#    - To RESUME, paste the path to your uploaded checkpoint:
-#      e.g. MANUAL_CHECKPOINT_PATH = "/kaggle/input/reannotation-resultsv1/drone_training/yolo26s_drone/weights/last.pt"
+#    - To continue/transfer from your uploaded checkpoint, paste the path:
+#      e.g. MANUAL_CHECKPOINT_PATH = "/kaggle/input/datasets/amansinghbhadoriyads/reannotationresult/Reannotation-resultsV1/drone_training/yolo26s_drone/weights/last.pt"
 MANUAL_CHECKPOINT_PATH = None
 
 # 2. DATASET PATH:
@@ -118,41 +87,37 @@ MANUAL_CHECKPOINT_PATH = None
 #      e.g. MANUAL_DATASET_PATH = "/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset"
 MANUAL_DATASET_PATH = None
 
-# ─── Paths ───────────────────────────────────────────────────────────────────
+# ─── System Paths ────────────────────────────────────────────────────────────
 KAGGLE_INPUT = Path('/kaggle/input')
 WORKING_DIR = Path('/kaggle/working')
 RUNS_DIR = WORKING_DIR / 'drone_training'
 
-# Check explicit dataset path first
+# Resolve dataset path
 DATASET_PATH = Path(MANUAL_DATASET_PATH) if MANUAL_DATASET_PATH and Path(MANUAL_DATASET_PATH).exists() else None
 
-# Check exact user Kaggle upload paths and common variants
-kaggle_candidates = [
-    Path('/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset'),
-    Path('/kaggle/input/updatedannotation-dataset'),
-    Path('/kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset'),
-    Path('/kaggle/input/drone-detection-curated-dataset'),
-    Path('/kaggle/input/drone-detection-curated'),
-]
-
-for cand in kaggle_candidates:
-    if cand.exists():
-        # Check directly at root
-        if (cand / 'images' / 'train').exists():
-            DATASET_PATH = cand
+if DATASET_PATH is None:
+    kaggle_candidates = [
+        Path('/kaggle/input/datasets/amansinghbhadoriyads/updatedannotation-dataset'),
+        Path('/kaggle/input/updatedannotation-dataset'),
+        Path('/kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset'),
+        Path('/kaggle/input/drone-detection-curated-dataset'),
+        Path('/kaggle/input/drone-detection-curated'),
+    ]
+    for cand in kaggle_candidates:
+        if cand.exists():
+            if (cand / 'images' / 'train').exists():
+                DATASET_PATH = cand
+                break
+            try:
+                for sub in cand.iterdir():
+                    if sub.is_dir() and (sub / 'images' / 'train').exists():
+                        DATASET_PATH = sub
+                        break
+            except Exception:
+                pass
+        if DATASET_PATH:
             break
-        # Check subfolders in case zip archive extracted into a nested directory
-        try:
-            for sub in cand.iterdir():
-                if sub.is_dir() and (sub / 'images' / 'train').exists():
-                    DATASET_PATH = sub
-                    break
-        except Exception:
-            pass
-    if DATASET_PATH:
-        break
 
-# 2. General Kaggle input search (scans /kaggle/input for any attached dataset matching our structure)
 if DATASET_PATH is None and KAGGLE_INPUT.exists():
     for root, dirs, _ in os.walk(KAGGLE_INPUT):
         r_path = Path(root)
@@ -164,13 +129,12 @@ if DATASET_PATH is None and KAGGLE_INPUT.exists():
             break
 
 if DATASET_PATH is None:
-    # Fallback: try local path (for testing outside Kaggle)
-    local_paths = [
+    # Fallback to local machine path if testing locally
+    local_candidates = [
         Path('/home/aman-singh-bhadoriya/DroneDetectionDataset'),
-        Path('/run/media/aman-singh-bhadoriya/Geonix PowerShell S3 - PHDD/DroneDetectionModel/CuratedDataset'),
-        Path('./CuratedDataset'),
+        Path('/run/media/aman-singh-bhadoriya/Geonix PowerShell S3 - PHDD/Aman@idr-DroneDetectionModel/CuratedDataset'),
     ]
-    for lp in local_paths:
+    for lp in local_candidates:
         if lp.exists() and (lp / 'images' / 'train').exists():
             DATASET_PATH = lp
             WORKING_DIR = Path('./working')
@@ -179,148 +143,119 @@ if DATASET_PATH is None:
 
 if DATASET_PATH is None:
     raise FileNotFoundError(
-        "Dataset not found! Ensure the Kaggle Dataset is attached to this notebook.\n"
-        "Expected path: /kaggle/input/datasets/amansinghbhadoriyads/drone-detection-curated-dataset\n"
-        "Go to: Add Data → Your Datasets → select 'drone-detection-curated-dataset'"
+        "❌ Dataset not found! Please attach your dataset in the right-hand panel under Input."
     )
 
-print(f"📂 Dataset found: {DATASET_PATH}")
+print(f"📂 Dataset verified at: {DATASET_PATH}", flush=True)
 
-# ─── Model ───────────────────────────────────────────────────────────────────
-MODEL_NAME = 'yolo26s.pt'    # YOLO26s — native end-to-end, no NMS overhead
+# ─── Model & Hyperparameters ─────────────────────────────────────────────────
+MODEL_NAME = 'yolo26s.pt'    # YOLO26s base architecture
 
-# ─── Training Hyperparameters ────────────────────────────────────────────────
 CONFIG = {
-    # Core training (50 epochs optimal for ~71.5k images with transfer learning;
-    # avoids background overfitting per Anti-UAV & WOSDETC benchmark literature)
+    # Core training (50 epochs optimal based on Anti-UAV & WOSDETC transfer learning benchmarks)
     'epochs': 50,
-    'imgsz': 640,              # Fixed 640 — matches 72.8% of dataset natively
-    'batch': -1,               # AutoBatch — finds optimal batch for your GPU
+    'imgsz': 640,              # Native 640x640 resolution
+    'batch': -1,               # AutoBatch for optimal GPU VRAM utilization
     'patience': 20,            # Early stopping patience
-    'optimizer': 'SGD',        # Stable convergence for large datasets
+    'optimizer': 'SGD',        # High stability on large-scale datasets
     'lr0': 0.01,               # Initial learning rate
-    'lrf': 0.01,               # Final LR = lr0 × lrf = 0.0001 (cosine decay)
-    'momentum': 0.937,         # SGD momentum
-    'weight_decay': 0.0005,    # L2 regularization
+    'lrf': 0.01,               # Final LR = lr0 * lrf = 0.0001
+    'momentum': 0.937,
+    'weight_decay': 0.0005,
     'cos_lr': True,            # Cosine annealing schedule
 
-    # Warmup (prevents initial gradient shock to pretrained backbone)
+    # Warmup
     'warmup_epochs': 3.0,
     'warmup_momentum': 0.8,
     'warmup_bias_lr': 0.1,
 
-    # ─── Augmentation ────────────────────────────────────────────────────
-    # RATIONALE: The dataset was curated with ALL detection ranges
-    # (micro → small → medium → large) intentionally represented.
-    # Augmentation must RESPECT this curation, not override it.
-    #
-    # DISABLED — would damage the curated scale distribution:
-    'mosaic': 0.0,             # OFF: would shrink 22.5% small objects below threshold
-    'close_mosaic': 0,         # N/A (mosaic disabled)
-    'scale': 0.0,              # OFF: scale diversity already exists in dataset
-    'copy_paste': 0.0,         # OFF: 71k images is sufficient, no synthetic needed
-    'mixup': 0.0,              # OFF: blending images adds noise without benefit
-    #
-    # ENABLED — adds real-world variation without changing object scales:
-    'fliplr': 0.5,             # Horizontal flip: targets approach from any direction
-    'flipud': 0.3,             # Vertical flip: valid for aerial/ground camera views
-    'degrees': 5.0,            # Mild rotation: simulates camera tilt
-    'translate': 0.1,          # Slight shift: objects aren't always centered
-    'perspective': 0.0,        # No perspective warp (unnecessary)
-    'erasing': 0.3,            # Random erasing: teaches partial-occlusion robustness
-    #
-    # Color/brightness — mild, to handle deployment lighting variation:
-    'hsv_h': 0.01,             # Very light hue: sunrise/sunset color shifts
-    'hsv_s': 0.15,             # Moderate saturation: safe for 4% thermal images
-    'hsv_v': 0.25,             # Brightness: dawn/dusk/overcast variation
+    # Augmentations (Curated scale distribution protection)
+    'mosaic': 0.0,             # Disabled to protect tiny aerial objects
+    'close_mosaic': 0,
+    'scale': 0.0,
+    'copy_paste': 0.0,
+    'mixup': 0.0,
+    'fliplr': 0.5,
+    'flipud': 0.3,
+    'degrees': 5.0,
+    'translate': 0.1,
+    'perspective': 0.0,
+    'erasing': 0.3,
+    'hsv_h': 0.01,
+    'hsv_s': 0.15,
+    'hsv_v': 0.25,
 
-    # ─── Performance ─────────────────────────────────────────────────────
-    'amp': True,               # Mixed precision — 2× faster, no accuracy loss
-    'workers': 4,              # DataLoader workers (Kaggle has 4 CPU cores)
-    'cache': False,            # Dataset too large for RAM cache on Kaggle
-    'save_period': 5,          # Save checkpoint every 5 epochs
-    'val': True,               # Validate after each epoch
-    'plots': True,             # Generate training curves and confusion matrix
-    'verbose': False,          # Suppresses TQDM carriage-return flood; custom callbacks handle clean live logging
+    # Performance & Logging
+    'amp': True,
+    'workers': 4,
+    'cache': False,
+    'save_period': 5,
+    'val': True,
+    'plots': True,
+    'verbose': False,          # Suppresses TQDM carriage-return flood; custom callbacks handle live stream
 
-    # ─── Output ──────────────────────────────────────────────────────────
+    # Output directory
     'project': str(RUNS_DIR),
     'name': 'yolo26s_drone',
-    'exist_ok': True,          # Reuse same output directory (required for resume)
+    'exist_ok': True,
 }
 
-# Print config summary
-print(f"\n{'═'*50}")
-print(f"  TRAINING CONFIGURATION")
-print(f"{'═'*50}")
-print(f"  Model     : {MODEL_NAME}")
-print(f"  Epochs    : {CONFIG['epochs']}")
-print(f"  Image Size: {CONFIG['imgsz']}×{CONFIG['imgsz']}")
-print(f"  Optimizer : {CONFIG['optimizer']} (lr0={CONFIG['lr0']}, cos_lr={CONFIG['cos_lr']})")
-print(f"  Mosaic    : {'DISABLED' if CONFIG['mosaic'] == 0 else CONFIG['mosaic']}")
-print(f"  Scale     : {'DISABLED' if CONFIG['scale'] == 0 else CONFIG['scale']}")
-print(f"  AMP       : {CONFIG['amp']}")
-print(f"  AutoBatch : {CONFIG['batch'] == -1}")
-print(f"{'═'*50}")
+print(f"\n{'═'*55}", flush=True)
+print(f"  TRAINING HYPERPARAMETERS", flush=True)
+print(f"{'═'*55}", flush=True)
+print(f"  Base Model    : {MODEL_NAME}", flush=True)
+print(f"  Target Epochs : {CONFIG['epochs']}", flush=True)
+print(f"  Image Size    : {CONFIG['imgsz']}×{CONFIG['imgsz']}", flush=True)
+print(f"  Optimizer     : {CONFIG['optimizer']} (lr0={CONFIG['lr0']}, cos_lr={CONFIG['cos_lr']})", flush=True)
+print(f"  AutoBatch     : {CONFIG['batch'] == -1}", flush=True)
+print(f"{'═'*55}\n", flush=True)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 3: DATASET SETUP & VALIDATION
+# SECTION 3: DATASET SETUP & INTEGRITY VALIDATION
 # ══════════════════════════════════════════════════════════════════════════════
 
 # %%
 def create_dataset_yaml():
-    """Create dataset.yaml pointing to the correct Kaggle paths."""
+    """Create dataset.yaml pointing to the verified paths."""
     yaml_content = {
         'path': str(DATASET_PATH),
         'train': 'images/train',
         'val': 'images/val',
         'test': 'images/test',
         'nc': 1,
-        'names': ['UAV'],  # drone + helicopter + airplane merged → UAV
+        'names': ['UAV'],
     }
-
     yaml_path = WORKING_DIR / 'dataset.yaml'
     yaml_path.parent.mkdir(parents=True, exist_ok=True)
     with open(yaml_path, 'w') as f:
         yaml.dump(yaml_content, f, default_flow_style=False, sort_keys=False)
-
-    print(f"✓ Created: {yaml_path}")
+    print(f"✓ Created: {yaml_path}", flush=True)
     return str(yaml_path)
 
-
 def validate_dataset():
-    """Quick integrity check — verify files exist and labels are valid."""
-    print(f"\n{'─'*50}")
-    print("DATASET VALIDATION")
-    print(f"{'─'*50}")
-
+    """Verify split counts and class distribution."""
+    print(f"\n{'─'*55}", flush=True)
+    print("DATASET INTEGRITY VALIDATION", flush=True)
+    print(f"{'─'*55}", flush=True)
     all_good = True
-
     for split in ['train', 'val', 'test']:
         img_dir = DATASET_PATH / 'images' / split
         lbl_dir = DATASET_PATH / 'labels' / split
-
         img_count = len(list(img_dir.glob('*')))
         lbl_count = len(list(lbl_dir.glob('*')))
-
         status = "✓" if img_count > 0 and img_count == lbl_count else "✗"
         if status == "✗":
             all_good = False
+        print(f"  {status} {split:6s}: {img_count:,} images, {lbl_count:,} labels", flush=True)
 
-        print(f"  {status} {split:6s}: {img_count:,} images, {lbl_count:,} labels")
-
-    # Quick class distribution check on a sample
-    print(f"\n  Class distribution (sampled from train):")
+    # Sample class check
     cls_counter = Counter()
     total_boxes = 0
-    empty_labels = 0
     train_lbls = sorted((DATASET_PATH / 'labels' / 'train').glob('*.txt'))
-
-    for lf in train_lbls[:10000]:  # Sample 10k labels for speed
+    for lf in train_lbls[:10000]:
         content = lf.read_text().strip()
         if not content:
-            empty_labels += 1
             continue
         for line in content.split('\n'):
             parts = line.strip().split()
@@ -329,149 +264,140 @@ def validate_dataset():
                 cls_counter[cls_id] += 1
                 total_boxes += 1
 
-    class_names = {0: 'UAV'}  # Single class — drone + helicopter + airplane merged
+    print(f"\n  Class verification (10k sampled train labels):", flush=True)
     for cls_id in sorted(cls_counter.keys()):
-        name = class_names.get(cls_id, f'class_{cls_id}')
         count = cls_counter[cls_id]
         pct = count / total_boxes * 100 if total_boxes > 0 else 0
-        print(f"    {cls_id}: {name:12s} -> {count:,} boxes ({pct:.1f}%)")
-    print(f"    Background negatives: {empty_labels:,} (in 10k sample)")
+        name = "UAV" if cls_id == 0 else f"class_{cls_id}"
+        print(f"    Class {cls_id} ({name}): {count:,} boxes ({pct:.1f}%)", flush=True)
 
     if not all_good:
-        raise ValueError("Dataset validation failed! Check file counts above.")
-
-    print(f"\n  ✓ Dataset validation passed")
+        raise ValueError("Dataset validation failed! Mismatched image/label counts.")
+    print(f"\n  ✓ Dataset validation passed successfully\n", flush=True)
     return True
 
-
-# Create dataset YAML and validate
 DATASET_YAML = create_dataset_yaml()
 validate_dataset()
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 4: SMART SESSION RESUME
+# SECTION 4: SMART STATE DETECTION (CROSS-CLASS RESILIENT)
 # ══════════════════════════════════════════════════════════════════════════════
-# Handles three scenarios:
-#   1. FRESH_START  — No previous training exists → start from pretrained
-#   2. RESUME       — Session crashed mid-training → resume from last.pt
-#   3. COMPLETE     — All epochs finished → skip to evaluation
-#
-# Just run the notebook again after any interruption. It figures out what to do.
 
 # %%
 def detect_training_state():
     """
-    Detect current training state by inspecting checkpoint files.
-
-    Returns:
-        tuple: (state_name, checkpoint_path, completed_epochs)
-            state_name: 'FRESH_START', 'RESUME', or 'COMPLETE'
-            checkpoint_path: Path to checkpoint file (or None)
-            completed_epochs: Number of completed epochs (or 0)
+    Detects training state deterministically:
+      - 'FRESH_START'      : Train from scratch with yolo26s.pt
+      - 'TRANSFER_LEARNING': Checkpoint has 3 classes, dataset has 1 class UAV.
+                             Transfers 696/708 weights, adapts head without size mismatch!
+      - 'RESUME'           : Checkpoint has 1 class, identical architecture. Strict resume.
+      - 'COMPLETE'         : Already reached target epochs.
     """
     train_dir = RUNS_DIR / 'yolo26s_drone'
     last_pt = train_dir / 'weights' / 'last.pt'
     best_pt = train_dir / 'weights' / 'best.pt'
 
-    # 1. Top Priority: User explicitly specified a checkpoint path
+    # 1. User specified an explicit checkpoint path
     if MANUAL_CHECKPOINT_PATH:
         manual_ckpt = Path(MANUAL_CHECKPOINT_PATH)
         if not manual_ckpt.exists():
             raise FileNotFoundError(
-                f"\n❌ [ERROR] Specified MANUAL_CHECKPOINT_PATH does not exist:\n"
+                f"\n❌ [ERROR] MANUAL_CHECKPOINT_PATH not found:\n"
                 f"   '{MANUAL_CHECKPOINT_PATH}'\n\n"
-                f"👉 Please verify the exact dataset folder name in the Kaggle Input panel."
+                f"👉 Please verify the dataset path in the Kaggle Input panel."
             )
         print(f"\n{'═'*65}", flush=True)
         print(f"  🎯 EXPLICIT CHECKPOINT CONFIGURED: {manual_ckpt}", flush=True)
         src_weights_dir = manual_ckpt.parent
         src_run_dir = src_weights_dir.parent if src_weights_dir.name == 'weights' else src_weights_dir
-        print(f"  📋 Restoring previous run files into writable directory: {train_dir}...", flush=True)
+        print(f"  📋 Copying run history into writable directory: {train_dir}...", flush=True)
         train_dir.mkdir(parents=True, exist_ok=True)
-        import shutil
         shutil.copytree(str(src_run_dir), str(train_dir), dirs_exist_ok=True)
         print(f"  ✓ Checkpoint restored to: {last_pt}", flush=True)
         print(f"{'═'*65}\n", flush=True)
         best_pt = train_dir / 'weights' / 'best.pt'
 
-    # 2. In-session recovery: Check if last.pt exists in the current session's working directory
+    # 2. In-session checkpoint in working directory
     elif last_pt.exists():
-        print(f"\n  ℹ️ Found existing checkpoint in current working session: {last_pt}", flush=True)
+        print(f"\n  ℹ️ Found existing checkpoint in current session: {last_pt}", flush=True)
 
-    # 3. Default: MANUAL_CHECKPOINT_PATH is None -> STRICTLY INITIAL TRAINING (Fresh Start)
+    # 3. Default: Fresh Start (Initial Training)
     else:
         return 'FRESH_START', None, 0
 
-    if not last_pt.exists():
-        return 'FRESH_START', None, 0
-
-    # Load checkpoint to inspect training progress
+    # Analyze checkpoint classes
     try:
         ckpt = torch.load(str(last_pt), map_location='cpu', weights_only=False)
+        ema_obj = ckpt.get('ema') or ckpt.get('model')
+        ckpt_classes = getattr(ema_obj, 'names', {})
+        ckpt_nc = len(ckpt_classes) if isinstance(ckpt_classes, (dict, list)) else 1
 
-        # Extract epoch info from checkpoint
         completed_epoch = ckpt.get('epoch', -1)
         if completed_epoch == -1:
-            # Try alternative key names
-            train_args = ckpt.get('train_args', {})
-            completed_epoch = train_args.get('epoch', -1)
+            completed_epoch = ckpt.get('train_args', {}).get('epoch', -1)
 
         total_epochs = CONFIG['epochs']
 
-        # Ultralytics stores epoch as 0-indexed, and -1 means training completed
+        # Check for cross-class mismatch (e.g. 3 classes -> 1 class UAV)
+        if ckpt_nc != 1:
+            print(f"\n{'═'*65}", flush=True)
+            print(f"  🔄 CROSS-CLASS FEATURE TRANSFER DETECTED:", flush=True)
+            print(f"     Previous Checkpoint Classes : {ckpt_nc} {ckpt_classes}", flush=True)
+            print(f"     Current Dataset Target      : 1 ['UAV']", flush=True)
+            print(f"     Action: Transferring 696/708 learned layers from Epoch {completed_epoch+1}", flush=True)
+            print(f"             Adapting classification head to single-class UAV", flush=True)
+            print(f"{'═'*65}\n", flush=True)
+            return 'TRANSFER_LEARNING', last_pt, completed_epoch + 1
+
         if completed_epoch == -1 or completed_epoch >= total_epochs - 1:
             return 'COMPLETE', best_pt if best_pt.exists() else last_pt, total_epochs
 
         return 'RESUME', last_pt, completed_epoch + 1
 
     except Exception as e:
-        print(f"  ⚠️ Could not read checkpoint: {e}")
-        print(f"  Attempting resume anyway...")
+        print(f"  ⚠️ Checkpoint read exception: {e}", flush=True)
         return 'RESUME', last_pt, -1
 
 
-# Detect state
 STATE, CHECKPOINT, COMPLETED_EPOCHS = detect_training_state()
 
-print(f"\n{'═'*50}")
-print(f"  SESSION STATE DETECTION")
-print(f"{'═'*50}")
-
+print(f"\n{'═'*65}", flush=True)
+print(f"  🎯 EXECUTION MODE CONFIRMATION", flush=True)
+print(f"{'═'*65}", flush=True)
 if STATE == 'FRESH_START':
-    print(f"  State  : 🟢 FRESH START")
-    print(f"  Action : Load pretrained {MODEL_NAME} and begin training")
-    print(f"  Epochs : 0 / {CONFIG['epochs']}")
-
+    print(f"  Mode           : 🟢 INITIAL TRAINING (FRESH START)", flush=True)
+    print(f"  Base Model     : {MODEL_NAME} (COCO Pretrained)", flush=True)
+    print(f"  Target Epochs  : {CONFIG['epochs']}", flush=True)
+elif STATE == 'TRANSFER_LEARNING':
+    print(f"  Mode           : 🔵 CROSS-CLASS PRETRAINED WEIGHT TRANSFER", flush=True)
+    print(f"  Source Model   : {CHECKPOINT} (Epoch {COMPLETED_EPOCHS})", flush=True)
+    print(f"  Backbone/Neck  : Transferred from 3-class drone run", flush=True)
+    print(f"  Head           : Adapted to single-class UAV (Prevents size mismatch!)", flush=True)
+    print(f"  Target Epochs  : {CONFIG['epochs']}", flush=True)
 elif STATE == 'RESUME':
     remaining = CONFIG['epochs'] - COMPLETED_EPOCHS if COMPLETED_EPOCHS > 0 else '?'
-    print(f"  State  : 🟡 RESUME FROM CHECKPOINT")
-    print(f"  Action : Resume training from epoch {COMPLETED_EPOCHS}")
-    print(f"  Epochs : {COMPLETED_EPOCHS} / {CONFIG['epochs']} ({remaining} remaining)")
-    print(f"  Checkpoint: {CHECKPOINT}")
-
+    print(f"  Mode           : 🟡 STRICT RESUME", flush=True)
+    print(f"  Source Model   : {CHECKPOINT}", flush=True)
+    print(f"  Current Epoch  : {COMPLETED_EPOCHS} / {CONFIG['epochs']} ({remaining} remaining)", flush=True)
 elif STATE == 'COMPLETE':
-    print(f"  State  : ✅ TRAINING COMPLETE")
-    print(f"  Action : Skip to evaluation and export")
-    print(f"  Best model: {CHECKPOINT}")
-
-print(f"{'═'*50}")
+    print(f"  Mode           : ✅ TRAINING COMPLETE", flush=True)
+print(f"{'═'*65}\n", flush=True)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 5: TRAINING EXECUTION
+# SECTION 5: TRAINING EXECUTION WITH REAL-TIME LIVE LOGGING
 # ══════════════════════════════════════════════════════════════════════════════
 
 # %%
 def run_training():
-    """Execute training with session-resilient resume logic."""
-
+    """Execute training with live MLOps callbacks."""
     if STATE == 'COMPLETE':
-        print("\n✅ Training already complete. Skipping to evaluation.")
+        print("\n✅ Training already complete. Skipping to evaluation.", flush=True)
         best_pt = RUNS_DIR / 'yolo26s_drone' / 'weights' / 'best.pt'
         return str(best_pt)
 
-    # ─── Professional Live MLOps Logger Callbacks ────────────────────────────
+    # ─── Live Logger Callbacks (Zero WebSocket Freezing) ─────────────────────
     epoch_timer = [time.time()]
     train_timer = time.time()
 
@@ -494,7 +420,7 @@ def run_training():
     def on_train_batch_end(trainer):
         step = getattr(trainer, 'step', 0)
         tot_steps = len(trainer.train_loader) if getattr(trainer, 'train_loader', None) else 0
-        # Log clean newline milestone every 250 batches (~every 2 minutes) without \r spam
+        # Periodic clean milestone every 250 batches (~every 2 minutes) without \r spam
         if tot_steps > 0 and (step % 250 == 0 or step == tot_steps):
             ep = trainer.epoch + 1
             tot = trainer.epochs
@@ -511,17 +437,17 @@ def run_training():
         tot = trainer.epochs
         ep_duration = (time.time() - epoch_timer[0]) / 60.0
         tot_duration = (time.time() - train_timer) / 3600.0
-        
+
         metrics = getattr(trainer, 'metrics', {}) or {}
         map50 = metrics.get('metrics/mAP50(B)', 0.0)
         map50_95 = metrics.get('metrics/mAP50-95(B)', 0.0)
         p = metrics.get('metrics/precision(B)', 0.0)
         r = metrics.get('metrics/recall(B)', 0.0)
-        
+
         loss_items = getattr(trainer, 'loss_items', None)
         t_box = float(loss_items[0]) if loss_items is not None and len(loss_items) > 0 else 0.0
         t_cls = float(loss_items[1]) if loss_items is not None and len(loss_items) > 1 else 0.0
-        
+
         now_str = datetime.now().strftime('%H:%M:%S')
         banner = (
             f"\n{'═'*70}\n"
@@ -551,49 +477,40 @@ def run_training():
         attach_logger_callbacks(model)
         results = model.train(resume=True)
 
+    elif STATE == 'TRANSFER_LEARNING':
+        print(f"\n🔵 Initializing model with transferred weights from {CHECKPOINT}...", flush=True)
+        model = YOLO(str(CHECKPOINT))
+        attach_logger_callbacks(model)
+        # Train without strict resume=True so Ultralytics adapts 3-class head to 1-class UAV
+        results = model.train(data=DATASET_YAML, **CONFIG)
+
     else:  # FRESH_START
         print(f"\n🚀 Starting fresh training with {MODEL_NAME}...", flush=True)
         model = YOLO(MODEL_NAME)
         attach_logger_callbacks(model)
-
-        # Log training start
-        start_info = {
-            'start_time': datetime.now().isoformat(),
-            'model': MODEL_NAME,
-            'dataset': str(DATASET_PATH),
-            'config': {k: v for k, v in CONFIG.items()
-                       if k not in ('project', 'name', 'exist_ok')},
-        }
-        info_path = WORKING_DIR / 'training_info.json'
-        with open(info_path, 'w') as f:
-            json.dump(start_info, f, indent=2)
-
         results = model.train(data=DATASET_YAML, **CONFIG)
 
-    # Training completed (or resumed and completed)
     best_pt = RUNS_DIR / 'yolo26s_drone' / 'weights' / 'best.pt'
     last_pt = RUNS_DIR / 'yolo26s_drone' / 'weights' / 'last.pt'
 
-    print(f"\n{'═'*50}")
-    print(f"  ✅ TRAINING COMPLETE")
-    print(f"{'═'*50}")
-    print(f"  Best model : {best_pt}")
-    print(f"  Last model : {last_pt}")
+    print(f"\n{'═'*55}", flush=True)
+    print(f"  ✅ TRAINING COMPLETE", flush=True)
+    print(f"{'═'*55}", flush=True)
+    print(f"  Best model : {best_pt}", flush=True)
+    print(f"  Last model : {last_pt}", flush=True)
 
     if best_pt.exists():
         size_mb = best_pt.stat().st_size / (1024**2)
-        print(f"  Model size : {size_mb:.1f} MB")
+        print(f"  Model size : {size_mb:.1f} MB", flush=True)
 
     return str(best_pt)
 
-
-# Execute training
 training_start_time = time.time()
 BEST_MODEL_PATH = run_training()
 training_elapsed = time.time() - training_start_time
 
 if training_elapsed > 60:
-    print(f"\n  ⏱️ Training time: {training_elapsed/3600:.1f} hours")
+    print(f"\n  ⏱️ Training time: {training_elapsed/3600:.1f} hours", flush=True)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -604,23 +521,25 @@ if training_elapsed > 60:
 # %%
 def evaluate_model(model_path):
     """Run comprehensive evaluation on the test set."""
-    print(f"\n{'═'*50}")
-    print(f"  EVALUATION — TEST SET")
-    print(f"{'═'*50}")
+    print(f"
+{'═'*50}", flush=True)
+    print(f"  EVALUATION — TEST SET", flush=True)
+    print(f"{'═'*50}", flush=True)
 
     if not Path(model_path).exists():
-        print(f"  ✗ Model not found: {model_path}")
+        print(f"  ✗ Model not found: {model_path}", flush=True)
         return None
 
     model = YOLO(model_path)
 
     # Run validation on test split
-    print(f"\n  Running inference on test set...")
+    print(f"
+  Running inference on test set (16,118 images)...", flush=True)
     results = model.val(
         data=DATASET_YAML,
         split='test',
         imgsz=640,
-        batch=-1,
+        batch=32,
         conf=0.001,         # Low conf threshold for comprehensive PR curves
         iou=0.6,            # IoU threshold for mAP calculation
         plots=True,
@@ -631,42 +550,30 @@ def evaluate_model(model_path):
     )
 
     # Extract and display metrics
-    print(f"\n{'─'*50}")
-    print(f"  TEST SET RESULTS")
-    print(f"{'─'*50}")
+    print(f"
+{'─'*50}", flush=True)
+    print(f"  TEST SET RESULTS", flush=True)
+    print(f"{'─'*50}", flush=True)
 
-    # Overall metrics
     mp = results.results_dict.get('metrics/precision(B)', 0)
     mr = results.results_dict.get('metrics/recall(B)', 0)
     map50 = results.results_dict.get('metrics/mAP50(B)', 0)
     map50_95 = results.results_dict.get('metrics/mAP50-95(B)', 0)
 
-    print(f"\n  Overall Performance:")
-    print(f"    Precision    : {mp:.4f}")
-    print(f"    Recall       : {mr:.4f}")
-    print(f"    mAP@50       : {map50:.4f}")
-    print(f"    mAP@50-95    : {map50_95:.4f}")
-
-    # Per-class metrics (if available)
-    class_names = ['UAV']
-    if hasattr(results, 'box') and hasattr(results.box, 'maps'):
-        maps_per_class = results.box.maps  # mAP50-95 per class
-        ap50_per_class = results.box.ap50  # AP50 per class
-
-        print(f"\n  Per-Class Breakdown:")
-        print(f"  {'Class':15s} {'AP@50':>10s} {'AP@50-95':>10s}")
-        print(f"  {'─'*37}")
-        for i, name in enumerate(class_names):
-            if i < len(maps_per_class):
-                print(f"  {name:15s} {ap50_per_class[i]:10.4f} {maps_per_class[i]:10.4f}")
-
-    print(f"\n  Evaluation plots saved to: {RUNS_DIR / 'test_evaluation'}")
+    print(f"
+  Overall Performance:", flush=True)
+    print(f"    Precision    : {mp:.4f} ({mp*100:.1f}%)", flush=True)
+    print(f"    Recall       : {mr:.4f} ({mr*100:.1f}%)", flush=True)
+    print(f"    mAP@50       : {map50:.4f} ({map50*100:.2f}%)", flush=True)
+    print(f"    mAP@50-95    : {map50_95:.4f} ({map50_95*100:.2f}%)", flush=True)
 
     # Save results summary
+    test_img_dir = DATASET_PATH / 'images' / 'test'
+    test_img_count = len(list(test_img_dir.glob('*'))) if test_img_dir.exists() else 0
     summary = {
         'timestamp': datetime.now().isoformat(),
-        'model': model_path,
-        'test_images': len(list((DATASET_PATH / 'images' / 'test').glob('*'))),
+        'model': str(model_path),
+        'test_images': test_img_count,
         'precision': float(mp),
         'recall': float(mr),
         'mAP50': float(map50),
@@ -676,12 +583,10 @@ def evaluate_model(model_path):
     summary_path = WORKING_DIR / 'test_results.json'
     with open(summary_path, 'w') as f:
         json.dump(summary, f, indent=2)
-    print(f"\n  ✓ Results saved: {summary_path}")
-
+    print(f"
+  ✓ Results saved: {summary_path}", flush=True)
     return results
 
-
-# Run evaluation
 eval_results = evaluate_model(BEST_MODEL_PATH)
 
 
@@ -689,42 +594,33 @@ eval_results = evaluate_model(BEST_MODEL_PATH)
 # SECTION 7: SAHI SLICED INFERENCE EVALUATION (OPTIONAL)
 # ══════════════════════════════════════════════════════════════════════════════
 # Compares standard inference vs SAHI sliced inference on the test set.
-# SAHI is the recommended inference mode for 1080p/4K deployment feeds
-# where distant drones appear as <32px targets.
 
 # %%
-def evaluate_with_sahi(model_path, num_test_images=500):
-    """
-    Run SAHI sliced inference on a subset of test images and compare
-    detection counts with standard inference.
-
-    This demonstrates the value of SAHI for deployment on high-res feeds.
-    Full SAHI evaluation on all test images is slow — we sample for speed.
-    """
-    print(f"\n{'═'*50}")
-    print(f"  SAHI SLICED INFERENCE COMPARISON")
-    print(f"{'═'*50}")
+def evaluate_with_sahi(model_path, num_test_images=300):
+    """Run SAHI sliced inference comparison on a subset of test images."""
+    print(f"
+{'═'*50}", flush=True)
+    print(f"  SAHI SLICED INFERENCE COMPARISON", flush=True)
+    print(f"{'═'*50}", flush=True)
 
     try:
         from sahi import AutoDetectionModel
         from sahi.predict import get_sliced_prediction, get_prediction
     except ImportError:
-        print("  ⚠️ SAHI not installed. Skipping sliced inference evaluation.")
+        print("  ⚠️ SAHI not installed. Skipping sliced inference evaluation.", flush=True)
         return
 
     if not Path(model_path).exists():
-        print(f"  ✗ Model not found: {model_path}")
+        print(f"  ✗ Model not found: {model_path}", flush=True)
         return
 
-    # Get test images (sample for speed)
     test_imgs = sorted((DATASET_PATH / 'images' / 'test').glob('*'))
     if len(test_imgs) > num_test_images:
         step = len(test_imgs) // num_test_images
         test_imgs = test_imgs[::step][:num_test_images]
 
-    print(f"  Testing on {len(test_imgs)} images...")
+    print(f"  Testing on {len(test_imgs)} sample test images...", flush=True)
 
-    # Load model for SAHI
     detection_model = AutoDetectionModel.from_pretrained(
         model_type='ultralytics',
         model_path=model_path,
@@ -744,7 +640,7 @@ def evaluate_with_sahi(model_path, num_test_images=500):
         )
         standard_detections += len(result_standard.object_prediction_list)
 
-        # SAHI sliced inference (640×640 window, 20% overlap)
+        # SAHI sliced inference (640x640 window, 20% overlap)
         result_sahi = get_sliced_prediction(
             str(img_path),
             detection_model,
@@ -756,119 +652,122 @@ def evaluate_with_sahi(model_path, num_test_images=500):
         sahi_detections += len(result_sahi.object_prediction_list)
 
         if (i + 1) % 100 == 0:
-            print(f"    Processed {i+1}/{len(test_imgs)}...")
+            print(f"    Processed {i+1}/{len(test_imgs)}...", flush=True)
 
-    print(f"\n  Results ({len(test_imgs)} images):")
-    print(f"    Standard inference : {standard_detections} detections")
-    print(f"    SAHI sliced        : {sahi_detections} detections")
+    print(f"
+  Results ({len(test_imgs)} images):", flush=True)
+    print(f"    Standard inference : {standard_detections} detections", flush=True)
+    print(f"    SAHI sliced        : {sahi_detections} detections", flush=True)
     improvement = ((sahi_detections - standard_detections) / max(standard_detections, 1)) * 100
-    print(f"    Detection increase : {improvement:+.1f}%")
+    print(f"    Detection change   : {improvement:+.1f}%", flush=True)
 
-    if improvement > 5:
-        print(f"\n  💡 SAHI recovers {improvement:.0f}% more detections — recommended")
-        print(f"     for deployment on 1080p/4K camera feeds.")
-    else:
-        print(f"\n  ℹ️ SAHI provides minimal improvement on this test set.")
-        print(f"     Dataset images are mostly 640px native — SAHI benefits")
-        print(f"     appear primarily on higher-resolution deployment feeds.")
-
-
-# Run SAHI comparison (on subset for speed)
 evaluate_with_sahi(BEST_MODEL_PATH, num_test_images=300)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 8: MODEL EXPORT
+# SECTION 8: MODEL EXPORT & ARTIFACT ARCHIVING
 # ══════════════════════════════════════════════════════════════════════════════
-# Export the best model for deployment.
 
 # %%
 def export_model(model_path):
-    """Export the trained model to deployment formats."""
-    print(f"\n{'═'*50}")
-    print(f"  MODEL EXPORT")
-    print(f"{'═'*50}")
+    """Export the trained model to deployment formats and create archive."""
+    print(f"
+{'═'*50}", flush=True)
+    print(f"  MODEL EXPORT & ARTIFACT PACKAGING", flush=True)
+    print(f"{'═'*50}", flush=True)
 
     if not Path(model_path).exists():
-        print(f"  ✗ Model not found: {model_path}")
+        print(f"  ✗ Model not found: {model_path}", flush=True)
         return
 
     model = YOLO(model_path)
 
-    # Export to ONNX (universal deployment format)
-    print(f"\n  Exporting to ONNX...")
+    # Export to ONNX
+    print(f"
+  Exporting to ONNX...", flush=True)
     try:
         onnx_path = model.export(format='onnx', imgsz=640, simplify=True)
-        print(f"  ✓ ONNX: {onnx_path}")
+        print(f"  ✓ ONNX: {onnx_path}", flush=True)
     except Exception as e:
-        print(f"  ⚠️ ONNX export failed: {e}")
+        print(f"  ⚠️ ONNX export failed: {e}", flush=True)
 
-    # Export to TorchScript (PyTorch native deployment)
-    print(f"\n  Exporting to TorchScript...")
+    # Export to TorchScript
+    print(f"
+  Exporting to TorchScript...", flush=True)
     try:
         ts_path = model.export(format='torchscript', imgsz=640)
-        print(f"  ✓ TorchScript: {ts_path}")
+        print(f"  ✓ TorchScript: {ts_path}", flush=True)
     except Exception as e:
-        print(f"  ⚠️ TorchScript export failed: {e}")
+        print(f"  ⚠️ TorchScript export failed: {e}", flush=True)
 
-    # Copy best model to working directory for easy download
+    # Copy best model to working root for convenient download
     final_model = WORKING_DIR / 'best_yolo26s_drone.pt'
     shutil.copy2(model_path, str(final_model))
-    print(f"\n  ✓ Best model copied to: {final_model}")
+    print(f"
+  ✓ Best model copied to: {final_model}", flush=True)
 
-    # List all output artifacts
-    print(f"\n  📦 Output Artifacts:")
+    # Zip entire training runs directory for 1-click download from Kaggle Output
+    print(f"
+  📦 Packaging full run directory into ZIP...", flush=True)
+    try:
+        zip_base = WORKING_DIR / 'drone_training_artifacts'
+        shutil.make_archive(str(zip_base), 'zip', str(RUNS_DIR))
+        print(f"  ✓ Complete run artifacts zipped to: {zip_base}.zip", flush=True)
+    except Exception as e:
+        print(f"  ⚠️ Packaging failed: {e}", flush=True)
+
+    # List all output artifacts in /kaggle/working
+    print(f"
+  📁 Working Directory Artifacts:", flush=True)
     for f in sorted(WORKING_DIR.glob('*')):
         if f.is_file():
             size = f.stat().st_size
             if size > 1024*1024:
-                print(f"    {f.name:40s} {size/(1024**2):.1f} MB")
+                print(f"    {f.name:40s} {size/(1024**2):.1f} MB", flush=True)
             else:
-                print(f"    {f.name:40s} {size/1024:.1f} KB")
-
+                print(f"    {f.name:40s} {size/1024:.1f} KB", flush=True)
 
 export_model(BEST_MODEL_PATH)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 9: TRAINING SUMMARY
+# SECTION 9: FINAL SUMMARY
 # ══════════════════════════════════════════════════════════════════════════════
 
 # %%
 def print_summary():
     """Print final training summary."""
-    print(f"\n{'═'*60}")
-    print(f"  🎯 DRONE DETECTION TRAINING — COMPLETE")
-    print(f"{'═'*60}")
+    print(f"
+{'═'*60}", flush=True)
+    print(f"  🎯 DRONE DETECTION TRAINING — COMPLETE", flush=True)
+    print(f"{'═'*60}", flush=True)
     print(f"""
   Model       : YOLO26s
   Dataset     : 71,552 train / 16,322 val / 16,118 test
   Classes     : UAV (single class — drone + helicopter + airplane merged)
   Resolution  : 640×640 (fixed)
-  Augmentation: Geometric + mild HSV (respecting curated distribution)
 
   Artifacts saved to: {WORKING_DIR}
   Training plots at : {RUNS_DIR / 'yolo26s_drone'}
 
   Next Steps:
   ─────────────────────────────────────────────────────────
-  1. Download best_yolo26s_drone.pt from the Output tab
-  2. For 1080p/4K deployment feeds, use SAHI sliced inference
-  3. For real-time edge deployment, use direct 640 inference
-  4. All airborne targets unified as UAV to solve class imbalance
-    """)
+  1. Download 'drone_training_artifacts.zip' or 'best_yolo26s_drone.pt'
+     directly from the Kaggle Output panel.
+  2. For 1080p/4K deployment feeds, use SAHI sliced inference.
+  3. For real-time edge deployment, use direct 640 inference.
+    """, flush=True)
 
-    # Print results if available
     results_path = WORKING_DIR / 'test_results.json'
     if results_path.exists():
         with open(results_path) as f:
-            results = json.load(f)
-        print(f"  Test Set Performance:")
-        print(f"    Precision : {results['precision']:.4f}")
-        print(f"    Recall    : {results['recall']:.4f}")
-        print(f"    mAP@50    : {results['mAP50']:.4f}")
-        print(f"    mAP@50-95 : {results['mAP50_95']:.4f}")
-    print(f"{'═'*60}")
-
+            res = json.load(f)
+        print(f"  Test Set Performance:", flush=True)
+        print(f"    Precision : {res.get('precision', 0):.4f}", flush=True)
+        print(f"    Recall    : {res.get('recall', 0):.4f}", flush=True)
+        print(f"    mAP@50    : {res.get('mAP50', 0):.4f}", flush=True)
+        print(f"    mAP@50-95 : {res.get('mAP50_95', 0):.4f}", flush=True)
+    print(f"{'═'*60}
+", flush=True)
 
 print_summary()

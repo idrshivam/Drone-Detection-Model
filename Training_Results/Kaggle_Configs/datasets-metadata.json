@@ -1,0 +1,17 @@
+{
+  "title": "Drone Detection Curated Dataset",
+  "id": "amansinghbhadoriyads/drone-detection-curated",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "keywords": [
+    "drone detection",
+    "YOLO",
+    "object detection",
+    "aerial",
+    "thermal"
+  ],
+  "resources": []
+}

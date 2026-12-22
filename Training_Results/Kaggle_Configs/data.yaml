@@ -1,0 +1,10 @@
+# Drone Detection Dataset -- Single-Class UAV Configuration
+path: /home/aman-singh-bhadoriya/DroneDetectionDataset
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 1
+
+names:
+  - UAV
